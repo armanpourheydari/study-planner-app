@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101225">
+<meta name="theme-color" content="#1F3A6E">
 <title>Study Planner | برنامه‌ریز مطالعه</title>
 <meta name="description" content="برنامه‌ریز مطالعه هفتگی با تحلیل زمان، آمار تست و خروجی PDF و اکسل">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C5CFF'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
@@ -29,6 +29,8 @@ body[data-theme="space"]{--bg:#0b1022;--panel:#121a32;--panel2:#192746;--line:#2
 body[data-theme="dark"]{--bg:#111318;--panel:#191c24;--panel2:#202530;--line:#343b49;--accent:#a78bfa;--accent2:#80bfff;--glow:rgba(150,130,255,.1)}
 body[data-theme="glass"]{--bg:#101326;--panel:rgba(31,37,67,.82);--panel2:rgba(49,57,94,.62);--line:rgba(151,157,220,.27);--accent:#b09aff;--accent2:#66d2ff;--glow:rgba(119,93,255,.23)}
 body[data-theme="light"]{--bg:#f2f3fb;--panel:#fff;--panel2:#f5f5ff;--line:#dfe1f0;--text:#272943;--muted:#777d9b;--accent:#7865d8;--accent2:#318cc9;--glow:rgba(130,111,230,.12);--shadow:0 8px 25px rgba(44,48,90,.06)}
+body[data-theme="school"]{--bg:#EEF1F6;--panel:#fff;--panel2:#F6F8FB;--line:#D3D9E4;--text:#1B2740;--muted:#5F6B85;--accent:#1F3A6E;--accent2:#2F6DB5;--glow:rgba(31,58,110,.04);--good:#2E7D5B;--danger:#B3354A;--shadow:0 2px 10px rgba(27,39,64,.06);--radius:10px}
+body[data-theme="school"] .logo{color:#fff;background:#1F3A6E;box-shadow:none;border-radius:11px}body[data-theme="school"] .btn.primary{background:#1F3A6E;color:#fff}body[data-theme="school"] h1{letter-spacing:0}
 body[data-theme="light"] .logo{color:white}body[data-theme="light"] .btn.primary{color:white}
 @media(max-width:1050px){.layout{grid-template-columns:1fr}.sidecol{grid-template-columns:1fr 1fr}.week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.app{padding:14px 10px 35px}header{align-items:flex-start}.brand h1{font-size:17px}.header-actions .btn{padding:8px;font-size:11px}.toolbar{padding:11px}.week-nav{width:100%;justify-content:space-between}.week-nav strong{min-width:0}.toolbar-actions{width:100%}.toolbar-actions .btn{flex:1}.layout{display:flex;flex-direction:column}.maincol,.sidecol{width:100%}.sidecol{display:grid;grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day{min-height:160px;padding:9px}.summary-grid{grid-template-columns:repeat(3,1fr)}.metric{padding:9px 7px}.metric-value{font-size:16px}.panel{padding:12px}}
@@ -42,8 +44,8 @@ body[data-theme="light"] .logo{color:white}body[data-theme="light"] .btn.primary
  #printReport,#printReport *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
  .rp{font-family:'Vazirmatn',Tahoma,sans-serif;direction:rtl;color:#22243D;line-height:1.5}
  .rp-page{break-after:page;page-break-after:always}.rp-page:last-child{break-after:auto;page-break-after:auto}
- .rp-head{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-radius:13px;background:linear-gradient(110deg,#1E2147 0%,#3A2F9C 60%,#2C7BD3 100%);color:#fff;margin-bottom:8px}
- .rp-brand{display:flex;align-items:center;gap:11px}.rp-logo{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:17px}
+ .rp-head{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-radius:6px;background:#1F3A6E;border-bottom:3px solid #B8975A;color:#fff;margin-bottom:8px}
+ .rp-brand{display:flex;align-items:center;gap:11px}.rp-logo{width:36px;height:36px;border-radius:11px;display:none}
  .rp-title{font-size:17pt;font-weight:700;line-height:1.35}.rp-sub{font-size:9pt;opacity:.85}
  .rp-chips{display:flex;gap:7px}.rp-chip{background:rgba(255,255,255,.15);border-radius:10px;padding:5px 13px;text-align:center;min-width:74px}.rp-chip b{display:block;font-size:11pt;font-weight:700}.rp-chip span{font-size:7pt;opacity:.82}
  .rp-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:stretch;min-height:158mm}
@@ -51,25 +53,26 @@ body[data-theme="light"] .logo{color:white}body[data-theme="light"] .btn.primary
  .rp-dayhead{border-bottom:1px solid #DDE0F1;padding-bottom:5px;margin-bottom:5px}
  .rp-dayline{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
  .rp-dayname{font-size:10.5pt;font-weight:700}.rp-daydate{font-size:7pt;color:#7A7F9E}
- .rp-daytotal{display:inline-block;margin-top:3px;padding:0 8px;border-radius:20px;background:#E7E3FF;color:#4F3FC4;font-size:7pt;font-weight:600}
+ .rp-daytotal{display:inline-block;margin-top:3px;padding:0 8px;border-radius:20px;background:#E6ECF6;color:#1F3A6E;font-size:7pt;font-weight:600}
  .rp-card{border-radius:6px;border-right:3px solid var(--c);background:var(--bg);padding:4px 7px 4px 5px;margin-bottom:4px;break-inside:avoid}
  .rp-sl{font-size:6.8pt;font-weight:700;color:var(--d)}.rp-topic{font-size:8.2pt;font-weight:600;line-height:1.55}
  .rp-meta{font-size:6.8pt;color:#5E6384}.rp-det{margin-top:1px;color:#6B7090}
  .rp-empty{font-size:7pt;color:#9AA0BC;text-align:center;padding:10px 0}
  .rp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
- .rp-kpi{border-radius:11px;background:#F5F4FF;border-top:3px solid var(--k);padding:9px 14px}.rp-kpi span{display:block;font-size:8pt;color:#7A7F9E}.rp-kpi b{font-size:15pt;font-weight:700;color:#2C3066}
+ .rp-kpi{border-radius:6px;background:#F1F4F9;border-top:3px solid var(--k);padding:9px 14px}.rp-kpi span{display:block;font-size:8pt;color:#7A7F9E}.rp-kpi b{font-size:15pt;font-weight:700;color:#1F3A6E}
  .rp-cols{display:grid;grid-template-columns:1fr 1.15fr 1.05fr;gap:8px;align-items:start}
  .rp-box{border:1px solid #DDE0F1;border-radius:11px;padding:9px 12px;background:#fff}
- .rp-box h3{margin:0 0 8px;font-size:9.5pt;color:#2C3066;font-weight:700}
+ .rp-box h3{margin:0 0 8px;font-size:9.5pt;color:#1F3A6E;font-weight:700}
  .rp-bar{display:grid;grid-template-columns:66px 1fr 92px;gap:7px;align-items:center;margin-bottom:5px;font-size:7.8pt}
  .rp-track{height:7px;border-radius:9px;background:#ECEEF8;overflow:hidden}.rp-fill{height:100%;border-radius:9px}
  .rp-bar b{font-weight:500;color:#5E6384;font-size:7.2pt;text-align:left}.rp-bar em{font-style:normal;color:#9AA0BC;margin-right:5px}
  .rp-zero{margin-top:6px;padding-top:6px;border-top:1px dashed #DDE0F1;font-size:7pt;color:#7A7F9E;line-height:1.9}
- .rp-table{width:100%;border-collapse:collapse;font-size:7.8pt}.rp-table th{background:#2C3066;color:#fff;font-weight:600;padding:4px 5px}
+ .rp-table{width:100%;border-collapse:collapse;font-size:7.8pt}.rp-table th{background:#1F3A6E;color:#fff;font-weight:600;padding:4px 5px}
  .rp-table td{padding:3.5px 5px;border-bottom:1px solid #ECEEF8;text-align:center}.rp-table td:first-child,.rp-table th:first-child{text-align:right}
- .rp-table tfoot td{background:#F5F4FF;font-weight:700;color:#2C3066;border-bottom:0}
+ .rp-table tfoot td{background:#F1F4F9;font-weight:700;color:#1F3A6E;border-bottom:0}
  .rp-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px}
  .rp-note{white-space:pre-wrap;font-size:8pt;line-height:1.9;color:#3C4060}
+ .rp-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:26px;padding:0 20px}.rp-sign div{border-top:1px solid #8E98B2;padding-top:4px;text-align:center;font-size:7.5pt;color:#5F6B85}
  .rp-foot{margin-top:7px;text-align:center;font-size:6.5pt;color:#9AA0BC}
 }
 
@@ -81,28 +84,104 @@ body[data-theme="light"] .logo{color:white}body[data-theme="light"] .btn.primary
 .subject-stats th{background:var(--panel2);font-weight:700}
 .subject-stats td:first-child,.subject-stats th:first-child{text-align:right}
 @media(max-width:520px){.subject-stats{font-size:12px}.subject-stats th,.subject-stats td{padding:7px 4px}}
+
+/* ===== لایه‌ی کاربرپسند ===== */
+html{-webkit-text-size-adjust:100%}
+button,.btn,.icon-btn,.sheet-item,.chip,.add-part{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{font-size:13px;padding:10px 15px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:500}
+.btn .ico{font-size:16px;line-height:1}
+.btn.primary{font-weight:600}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none!important}
+.btn.warn-outline{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,var(--line));background:transparent}
+.btn:focus-visible,.icon-btn:focus-visible,.sheet-item:focus-visible,.add-part:focus-visible,.chip:focus-visible,.part:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.icon-btn{width:44px;height:44px;font-size:20px}
+.week-nav strong{font-size:15px}
+.part{cursor:pointer}.part-subject{font-size:11px;color:color-mix(in srgb,var(--subject-color,var(--accent2)) 55%,var(--text))}.part-topic{font-size:12px}.part-meta{font-size:11px}
+.mini{font-size:11px;padding:5px 9px;border-radius:8px}.mini:hover{background:var(--panel2)}
+.add-part{border-color:var(--line);font-size:12px;padding:10px 4px;min-height:40px;border-radius:10px}
+.muted{font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:20px;padding:7px 14px;font-size:12px;min-height:36px;color:var(--text)}
+.chip:hover{border-color:var(--accent)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sheet-head h3{margin:0}
+.sheet-sep{font-size:12px;color:var(--muted);margin:16px 2px 8px}
+.sheet-item{display:flex;align-items:center;gap:13px;width:100%;text-align:right;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;min-height:58px;color:var(--text)}
+.sheet-item:hover{border-color:var(--accent)}
+.sheet-item .ico{font-size:21px;width:28px;text-align:center;flex:none;color:var(--accent)}
+.sheet-item b{display:block;font-size:14px;font-weight:600}.sheet-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.6}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;background:var(--panel2);line-height:1.7}
+.who.empty-name{border-color:#C9A24A;background:color-mix(in srgb,#C9A24A 13%,var(--panel2))}
+.who .btn{min-height:36px;padding:6px 14px;font-size:12px;flex:none}
+.theme-chips{display:flex;gap:8px;flex-wrap:wrap}
+.theme-chips .chip{min-height:42px;padding:8px 16px;font-size:13px}
+.theme-chips .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:26px;background:#1B2740;color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:650px){
+ .app{padding:14px 12px calc(100px + env(safe-area-inset-bottom))}
+ header{margin-bottom:14px;align-items:center}
+ .brand h1{font-size:18px}
+ .header-actions{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;flex-wrap:nowrap;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+ .header-actions .btn{flex:1 1 0;flex-direction:column;gap:3px;min-height:56px;padding:6px 2px;font-size:11.5px;border-radius:12px;min-width:0}
+ .header-actions .btn .ico{font-size:21px}
+ .header-actions .btn.primary{flex:1.5 1 0}
+ .header-actions .btn .lbl{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .toolbar{padding:12px}
+ .week-nav{width:100%;justify-content:space-between}
+ .week-nav strong{flex:1;font-size:15px;min-width:0}
+ .toolbar-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .toolbar-actions .btn{min-height:48px;font-size:14px}
+ #clearBtn{grid-column:1/-1}
+ .week-grid{grid-template-columns:1fr;gap:12px}
+ .day{min-height:0;padding:13px;border-radius:14px}
+ .day-name{font-size:16px}.day-date{font-size:12px}.day-total{font-size:12.5px}
+ .part{padding:13px;border-radius:12px}.part-subject{font-size:12.5px}.part-topic{font-size:15px;line-height:1.7}.part-meta{font-size:12.5px}
+ .part-actions{display:none}
+ .add-part{min-height:50px;font-size:14px;margin-top:10px}
+ .empty{font-size:13px;padding:12px 3px}
+ .muted{font-size:12.5px}
+ .panel-head{flex-wrap:wrap}.panel-head h2{font-size:16px}
+ .metric-label{font-size:11.5px}.metric-value{font-size:18px}
+ .bar-row{grid-template-columns:72px 1fr 66px;font-size:13px}.bar-value{font-size:11.5px}
+ .note-preview{font-size:15px;min-height:140px}
+ .modal-backdrop{align-items:flex-end;padding:0}
+ .modal{width:100%;max-width:none;border-radius:20px 20px 0 0;max-height:92vh;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+ .modal h3{font-size:18px}
+ .field label{font-size:13.5px}
+ .field input,.field select,.field textarea{font-size:16px;padding:12px;min-height:50px}
+ .field textarea{min-height:90px}
+ .modal-actions{flex-direction:column-reverse;gap:10px}
+ .modal-actions>span{display:none}
+ .modal-actions .right{display:flex;gap:10px;width:100%}
+ .modal-actions .right .btn{flex:1;min-height:52px;font-size:15px}
+ .modal-actions .right .btn.primary{flex:2}
+ #deletePart{width:100%;min-height:46px}
+ #deletePart[style*="hidden"]{display:none}
+ .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+ .footer-note{font-size:12px;line-height:1.9}
+ .chip{min-height:40px;font-size:13px}
+}
 </style>
 </head>
-<body data-theme="space">
+<body data-theme="school">
 <div class="app">
 <header>
  <div class="brand"><div class="logo">✦</div><div><h1>برنامه‌ریز مطالعه</h1><div class="subtitle">برنامه‌ریزی هفتگی، ساده و متمرکز</div></div></div>
  <div class="header-actions">
-  <button class="btn" id="undoBtn" title="Ctrl+Z">↶ Undo</button><button class="btn" id="redoBtn" title="Ctrl+Shift+Z">↷ Redo</button><button class="btn" id="themeBtn">◐ تغییر پوسته</button>
-  <button class="btn" id="folderBtn">▣ انتخاب پوشه گزارش‌ها</button>
-  <button class="btn" id="excelBtn">▦ خروجی اکسل</button>
-  <button class="btn" id="pdfBtn">▤ خروجی PDF</button>
-  <button class="btn" id="imageBtn">▧ خروجی عکس</button>
-  <button class="btn" id="exportBtn">↓ پشتیبان</button>
-  <button class="btn" id="importBtn">↑ بازیابی پشتیبان</button><button class="btn" id="importWeekBtn">⇧ ورود به این هفته</button><input id="importFile" type="file" accept="application/json,.json" hidden><input id="importWeekFile" type="file" accept="application/json,.json" hidden>
+  <button class="btn" id="undoBtn" title="برگشت (Ctrl+Z)" aria-label="برگشت"><span class="ico">↶</span><span class="lbl">برگشت</span></button>
+  <button class="btn" id="redoBtn" title="تکرار (Ctrl+Shift+Z)" aria-label="تکرار"><span class="ico">↷</span><span class="lbl">تکرار</span></button>
+  <button class="btn" id="studentBtn"><span class="ico">👤</span><span class="lbl">نام و پایه</span></button>
+  <button class="btn primary" id="openExport"><span class="ico">⬇</span><span class="lbl">خروجی</span></button>
+  <button class="btn" id="openMore"><span class="ico">⋯</span><span class="lbl">بیشتر</span></button>
+  <input id="importFile" type="file" accept="application/json,.json" hidden><input id="importWeekFile" type="file" accept="application/json,.json" hidden>
  </div>
 </header>
 <section class="toolbar">
- <div class="week-nav"><button class="icon-btn" id="prevWeek" aria-label="هفته قبل">›</button><strong id="weekLabel">در حال بارگذاری...</strong><button class="icon-btn" id="nextWeek" aria-label="هفته بعد">‹</button></div>
+ <div class="week-nav"><button class="icon-btn" id="prevWeek" aria-label="هفته قبل" title="هفته قبل">›</button><strong id="weekLabel">در حال بارگذاری...</strong><button class="icon-btn" id="nextWeek" aria-label="هفته بعد" title="هفته بعد">‹</button></div>
  <div class="toolbar-actions">
-  <button class="btn" id="todayBtn">این هفته</button>
-  <button class="btn" id="copyBtn">کپی هفته قبل</button>
-  <button class="btn primary" id="clearBtn">＋ برنامه جدید</button>
+  <button class="btn" id="todayBtn"><span class="ico">⌂</span>این هفته</button>
+  <button class="btn" id="copyBtn"><span class="ico">⧉</span>کپی هفته قبل</button>
+  <button class="btn warn-outline" id="clearBtn"><span class="ico">🗑</span>شروع از صفر</button>
  </div>
 </section>
 <div class="layout">
@@ -139,7 +218,7 @@ body[data-theme="light"] .logo{color:white}body[data-theme="light"] .btn.primary
   <h3 id="modalTitle">افزودن پارت مطالعاتی</h3>
   <div class="field"><label for="subject">درس</label><select id="subject"></select></div>
   <div class="field"><label for="topic">مبحث</label><input id="topic" maxlength="100" placeholder="مثلاً حد و پیوستگی"></div>
-  <div class="field"><label for="duration">مدت هدف (دقیقه)</label><input id="duration" type="number" min="1" max="1440" placeholder="مثلاً ۹۰"></div>
+  <div class="field"><label for="duration">مدت هدف (دقیقه)</label><input id="duration" type="number" min="1" max="1440" placeholder="مثلاً ۹۰" inputmode="numeric"><div class="chips" id="durChips"><button type="button" class="chip" data-d="30">۳۰</button><button type="button" class="chip" data-d="45">۴۵</button><button type="button" class="chip" data-d="60">۶۰</button><button type="button" class="chip" data-d="90">۹۰</button><button type="button" class="chip" data-d="120">۱۲۰</button></div></div>
   <div class="field"><label for="tests">تعداد تست (اختیاری)</label><input id="tests" type="number" min="0" max="10000" step="1" placeholder="اگر وارد نکنی، صفر ثبت می‌شود"></div>
   <div class="field"><label for="details">توضیحات (اختیاری)</label><textarea id="details" placeholder="نکته یا توضیحی برای این پارت..."></textarea></div>
   <div class="field"><label for="targetDay">روز</label><select id="targetDay"></select></div>
@@ -148,6 +227,38 @@ body[data-theme="light"] .logo{color:white}body[data-theme="light"] .btn.primary
 </div>
 <div class="modal-backdrop" id="noteModal">
  <div class="modal"><h3>نوت هفتگی</h3><div class="field"><label for="bigNote">تکالیف و یادداشت‌ها</label><textarea id="bigNote" style="min-height:48vh" placeholder="هر چیزی که لازم داری اینجا بنویس..."></textarea></div><div class="modal-actions"><span></span><div class="right"><button class="btn" id="closeNote">بستن</button><button class="btn primary" id="saveNote">ذخیره</button></div></div></div>
+</div>
+<div class="modal-backdrop" id="exportSheet">
+ <div class="modal">
+  <div class="sheet-head"><h3>دریافت خروجی</h3><button class="icon-btn" data-close aria-label="بستن">✕</button></div>
+  <div class="who" id="exportWho"><span id="exportWhoText"></span><button class="btn" id="exportWhoBtn">ثبت نام</button></div>
+  <button class="sheet-item" id="pdfBtn"><span class="ico">▤</span><span><b>فایل PDF</b><small>برای چاپ و تحویل به مدرسه یا مشاور</small></span></button>
+  <button class="sheet-item" id="excelBtn"><span class="ico">▦</span><span><b>فایل اکسل</b><small>قابل ویرایش، شامل جدول برنامه و تحلیل</small></span></button>
+  <button class="sheet-item" id="imageBtn"><span class="ico">▧</span><span><b>عکس برنامه</b><small>برای فرستادن در پیام‌رسان</small></span></button>
+  <button class="sheet-item" id="folderBtn"><span class="ico">▣</span><span><b>انتخاب پوشه‌ی ذخیره</b><small>گزارش‌ها مستقیم در همان پوشه ذخیره شوند</small></span></button>
+ </div>
+</div>
+<div class="modal-backdrop" id="moreSheet">
+ <div class="modal">
+  <div class="sheet-head"><h3>بیشتر</h3><button class="icon-btn" data-close aria-label="بستن">✕</button></div>
+  <div class="sheet-sep" style="margin-top:0">ظاهر برنامه</div>
+  <div class="theme-chips">
+   <button class="chip" data-theme-set="school">مدرسه</button><button class="chip" data-theme-set="light">روشن</button><button class="chip" data-theme-set="dark">تیره</button><button class="chip" data-theme-set="space">فضایی</button><button class="chip" data-theme-set="glass">شیشه‌ای</button>
+  </div>
+  <div class="sheet-sep">نسخه‌ی پشتیبان</div>
+  <button class="sheet-item" id="exportBtn"><span class="ico">↓</span><span><b>ذخیره‌ی پشتیبان</b><small>همه‌ی هفته‌ها در یک فایل، برای انتقال به دستگاه دیگر</small></span></button>
+  <button class="sheet-item" id="importBtn"><span class="ico">↑</span><span><b>بازیابی پشتیبان</b><small>برگرداندن هفته‌ها از فایل پشتیبان</small></span></button>
+  <button class="sheet-item" id="importWeekBtn"><span class="ico">⇧</span><span><b>ورود به این هفته</b><small>فقط یک هفته از فایل پشتیبان به همین هفته بیاید</small></span></button>
+ </div>
+</div>
+<div class="modal-backdrop" id="studentModal">
+ <div class="modal">
+  <h3>نام و پایه</h3>
+  <p class="muted" style="margin:-6px 0 14px">این اطلاعات روی PDF و اکسل چاپ می‌شود.</p>
+  <div class="field"><label for="stName">نام و نام خانوادگی دانش‌آموز</label><input id="stName" maxlength="60" autocomplete="name"></div>
+  <div class="field"><label for="stGrade">پایه / رشته</label><input id="stGrade" maxlength="40" placeholder="مثلاً یازدهم ریاضی"></div>
+  <div class="modal-actions"><span></span><div class="right"><button class="btn" id="stCancel">انصراف</button><button class="btn primary" id="stSave">ذخیره</button></div></div>
+ </div>
 </div>
 <script>
 const SUBJECTS=['فارسی','عربی','دینی','زبان خارجه','فیزیک','حسابان','شیمی','هندسه','زمین‌شناسی','انسان و محیط زیست','آمار و احتمال','آزمون هفتگی','تاریخ معاصر'];
@@ -165,7 +276,7 @@ function updateHistoryButtons(){if($('undoBtn')){$('undoBtn').disabled=!undoStac
 function saveWeek(){weekData.key=getWeekKey(weekStart);weekData.updatedAt=Date.now();const now=snapshot();if(lastSnapshot&&now!==lastSnapshot){undoStack.push(lastSnapshot);if(undoStack.length>100)undoStack.shift();redoStack=[];}lastSnapshot=now;let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(weekData);tx.oncomplete=()=>{};renderAnalysis();updateHistoryButtons()}
 function applyHistory(target,other){if(!target.length)return;other.push(snapshot());const state=JSON.parse(target.pop());weekData.parts=state.parts;weekData.note=state.note||'';lastSnapshot=snapshot();weekData.key=getWeekKey(weekStart);weekData.updatedAt=Date.now();let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(weekData);render();updateHistoryButtons()}
 function undo(){applyHistory(undoStack,redoStack)}function redo(){applyHistory(redoStack,undoStack)}
-const themes=['space','dark','glass','light'];
+const themes=['school','light','dark','space','glass'];
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'key'});req.onsuccess=()=>{db=req.result;resolve()};req.onerror=()=>reject(req.error)})}
 function getWeekKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
 function startOfSaturday(d){let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());let offset=(x.getDay()+1)%7;x.setDate(x.getDate()-offset);return x}
@@ -177,7 +288,7 @@ function loadWeek(key){return new Promise(resolve=>{let req=db.transaction(STORE
 
 async function refreshWeek(){let key=getWeekKey(weekStart);weekData=await loadWeek(key)||blankWeek();undoStack=[];redoStack=[];lastSnapshot=snapshot();render();updateHistoryButtons()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function minsText(n){n=Number(n)||0;let h=Math.floor(n/60),m=n%60;return h?`${h} ساعت${m?' و '+m+' دقیقه':''}`:`${m} دقیقه`}
+function minsText(n){n=Number(n)||0;let h=Math.floor(n/60),m=n%60;return faDigits(h?`${h} ساعت${m?' و '+m+' دقیقه':''}`:`${m} دقیقه`)}
 function movePart(fromDay,fromIndex,toDay,toIndex){
  let source=weekData.parts[fromDay];if(!source||!source[fromIndex])return;
  const item=source.splice(fromIndex,1)[0];
@@ -187,7 +298,7 @@ function movePart(fromDay,fromIndex,toDay,toIndex){
  saveWeek();render();
 }
 function render(){let dates=weekDates();$('weekLabel').textContent=`${fmtDate(dates[0],{month:true})} تا ${fmtDate(dates[6],{month:true,year:true})}`;$('weekGrid').innerHTML='';
- DAYS.forEach((day,i)=>{let parts=weekData.parts[i]||[];let total=parts.reduce((s,p)=>s+(+p.duration||0),0);let el=document.createElement('section');el.className='day';el.dataset.day=i;el.innerHTML=`<div class="day-top"><div><div class="day-name">${day}</div><div class="day-date">${fmtDate(dates[i])}</div></div><div class="day-total">${total?minsText(total):'—'}</div></div><div class="parts">${parts.map((p,j)=>`<div class="part" draggable="true" style="--subject-color:${SUBJECT_COLOR_MAP[p.subject]||'#9b83ff'}" data-subject="${esc(p.subject)}" data-index="${j}" data-day="${i}"><div class="part-subject">${esc(p.subject)}</div><div class="part-topic">${esc(p.topic)}</div><div class="part-meta">${minsText(p.duration)} · ${Number(p.tests)||0} تست</div>${p.details?`<div class="part-meta">${esc(p.details)}</div>`:''}<div class="part-actions"><button class="mini" data-edit="${i},${j}">ویرایش</button><button class="mini" data-del="${i},${j}">حذف</button></div></div>`).join('')||'<div class="empty">هنوز پارت اضافه نشده</div>'}</div><button class="add-part" data-add="${i}">＋ افزودن پارت</button>`;$('weekGrid').appendChild(el)});
+ DAYS.forEach((day,i)=>{let parts=weekData.parts[i]||[];let total=parts.reduce((s,p)=>s+(+p.duration||0),0);let el=document.createElement('section');el.className='day';el.dataset.day=i;el.innerHTML=`<div class="day-top"><div><div class="day-name">${day}</div><div class="day-date">${fmtDate(dates[i])}</div></div><div class="day-total">${total?minsText(total):'—'}</div></div><div class="parts">${parts.map((p,j)=>`<div class="part" tabindex="0" role="button" draggable="true" style="--subject-color:${SUBJECT_COLOR_MAP[p.subject]||'#9b83ff'}" data-subject="${esc(p.subject)}" data-index="${j}" data-day="${i}"><div class="part-subject">${esc(p.subject)}</div><div class="part-topic">${esc(p.topic)}</div><div class="part-meta">${minsText(p.duration)} · ${faDigits(Number(p.tests)||0)} تست</div>${p.details?`<div class="part-meta">${esc(p.details)}</div>`:''}<div class="part-actions"><button class="mini" data-edit="${i},${j}">ویرایش</button><button class="mini" data-del="${i},${j}">حذف</button></div></div>`).join('')||'<div class="empty">هنوز پارت اضافه نشده</div>'}</div><button class="add-part" data-add="${i}">＋ افزودن پارت</button>`;$('weekGrid').appendChild(el)});
  $('weekGrid').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openPart(+b.dataset.add));
  $('weekGrid').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let [d,j]=b.dataset.edit.split(',').map(Number);openPart(d,j)});
  $('weekGrid').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let [d,j]=b.dataset.del.split(',').map(Number);if(confirm('این پارت حذف شود؟')){weekData.parts[d].splice(j,1);saveWeek();render()}});
@@ -251,15 +362,16 @@ $('clearBtn').onclick=()=>{if(confirm('برنامه این هفته از صفر 
 $('copyBtn').onclick=async()=>{let prev=shiftDate(weekStart,-7),source=await loadWeek(getWeekKey(prev));if(!source||!source.parts.some(a=>a.length)){alert('برای هفته قبل برنامه‌ای پیدا نشد.');return}if(!confirm('برنامه هفته قبل روی هفته فعلی کپی شود؟ اطلاعات فعلی این هفته جایگزین می‌شود.'))return;weekData={key:getWeekKey(weekStart),parts:source.parts.map(day=>day.map(p=>({...p}))),note:source.note||''};saveWeek();render()};
 $('note').addEventListener('input',()=>{weekData.note=$('note').value;$('noteStatus').textContent='در حال ذخیره...';clearTimeout(noteSaveTimer);noteSaveTimer=setTimeout(()=>{saveWeek();$('noteStatus').textContent='ذخیره شد'},500)});
 $('expandNote').onclick=()=>{$('bigNote').value=weekData.note||'';$('noteModal').classList.add('show')};$('closeNote').onclick=()=>$('noteModal').classList.remove('show');$('saveNote').onclick=()=>{weekData.note=$('bigNote').value;$('note').value=weekData.note;saveWeek();$('noteModal').classList.remove('show')};
-$('themeBtn').onclick=()=>{themeIndex=(themeIndex+1)%themes.length;document.body.dataset.theme=themes[themeIndex];localStorage.setItem('sp-theme',themes[themeIndex])};
+function setTheme(t){if(!themes.includes(t))return;themeIndex=themes.indexOf(t);document.body.dataset.theme=t;localStorage.setItem('sp-theme',t);syncThemeChips()}
+function syncThemeChips(){document.querySelectorAll('[data-theme-set]').forEach(b=>b.classList.toggle('on',b.dataset.themeSet===document.body.dataset.theme))}
 
 
 $('exportBtn').onclick=async()=>{let req=db.transaction(STORE).objectStore(STORE).getAll();req.onsuccess=()=>{let blob=new Blob([JSON.stringify({app:'StudyPlanner',version:1,weeks:req.result},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study-planner-backup.json';a.click();URL.revokeObjectURL(a.href)}};
-$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.weeks))throw Error();if(!confirm('اطلاعات فایل به برنامه اضافه شود؟ هفته‌های هم‌نام جایگزین می‌شوند.'))return;let tx=db.transaction(STORE,'readwrite');data.weeks.forEach(w=>{if(w.key&&Array.isArray(w.parts))tx.objectStore(STORE).put(w)});tx.oncomplete=()=>{alert('بازیابی انجام شد.');refreshWeek()}}catch{alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
-$('importWeekBtn').onclick=()=>$('importWeekFile').click();$('importWeekFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());let weeks=Array.isArray(data.weeks)?data.weeks:(data.parts? [data]:[]);weeks=weeks.filter(w=>Array.isArray(w.parts));if(!weeks.length)throw Error('no week');let chosen=weeks[0];if(weeks.length>1){const labels=weeks.map((w,i)=>`${i+1}) ${w.key||'هفته بدون تاریخ'}`).join('\n');const n=Number(prompt('شماره هفته‌ای که می‌خواهی وارد شود:\n'+labels,'1'));if(!Number.isInteger(n)||n<1||n>weeks.length)return;chosen=weeks[n-1]}if(!confirm('برنامه انتخاب‌شده جایگزین برنامه همین هفته شود؟'))return;const normalized=DAYS.map((_,i)=>(chosen.parts[i]||[]).map(p=>({subject:p.subject||SUBJECTS[0],topic:String(p.topic||''),duration:Number(p.duration)||0,tests:Number.isInteger(Number(p.tests))&&Number(p.tests)>=0?Number(p.tests):0,details:String(p.details||'')})));weekData={key:getWeekKey(weekStart),parts:normalized,note:chosen.note||''};saveWeek();render();alert('برنامه با موفقیت به همین هفته وارد شد.')}catch{alert('فایل معتبر نیست. برای این قابلیت فایل پشتیبان JSON برنامه را انتخاب کن.')}e.target.value=''};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.weeks))throw Error();if(!confirm('اطلاعات فایل به برنامه اضافه شود؟ هفته‌های هم‌نام جایگزین می‌شوند.'))return;let tx=db.transaction(STORE,'readwrite');data.weeks.forEach(w=>{if(w.key&&Array.isArray(w.parts))tx.objectStore(STORE).put(w)});tx.oncomplete=()=>{toast('بازیابی انجام شد ✓');refreshWeek()}}catch{alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+$('importWeekBtn').onclick=()=>$('importWeekFile').click();$('importWeekFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());let weeks=Array.isArray(data.weeks)?data.weeks:(data.parts? [data]:[]);weeks=weeks.filter(w=>Array.isArray(w.parts));if(!weeks.length)throw Error('no week');let chosen=weeks[0];if(weeks.length>1){const labels=weeks.map((w,i)=>`${i+1}) ${w.key||'هفته بدون تاریخ'}`).join('\n');const n=Number(prompt('شماره هفته‌ای که می‌خواهی وارد شود:\n'+labels,'1'));if(!Number.isInteger(n)||n<1||n>weeks.length)return;chosen=weeks[n-1]}if(!confirm('برنامه انتخاب‌شده جایگزین برنامه همین هفته شود؟'))return;const normalized=DAYS.map((_,i)=>(chosen.parts[i]||[]).map(p=>({subject:p.subject||SUBJECTS[0],topic:String(p.topic||''),duration:Number(p.duration)||0,tests:Number.isInteger(Number(p.tests))&&Number(p.tests)>=0?Number(p.tests):0,details:String(p.details||'')})));weekData={key:getWeekKey(weekStart),parts:normalized,note:chosen.note||''};saveWeek();render();toast('برنامه به همین هفته وارد شد ✓')}catch{alert('فایل معتبر نیست. برای این قابلیت فایل پشتیبان JSON برنامه را انتخاب کن.')}e.target.value=''};
 
 function xmlEscape(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
-function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('فایل آماده شد و دانلود می‌شود ✓')}
 function crc32(bytes){let c=-1;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0)}return (c^-1)>>>0}
 function zipStore(files){const enc=new TextEncoder(),local=[],central=[];let offset=0;for(const f of files){const name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(data),lh=new Uint8Array(30+name.length),lv=new DataView(lh.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x800,true);lv.setUint16(8,0,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,name.length,true);lh.set(name,30);local.push(lh,data);const ch=new Uint8Array(46+name.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(10,0,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,name.length,true);cv.setUint32(42,offset,true);ch.set(name,46);central.push(ch);offset+=lh.length+data.length}const centralSize=central.reduce((n,a)=>n+a.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 function xmlEscape(s=''){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
@@ -267,19 +379,20 @@ function reportStamp(){const d=new Date(),pad=n=>String(n).padStart(2,'0');retur
 function reportBaseName(){const ds=weekDates();const key=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;return `StudyFlow_${key(ds[0])}-${key(ds[6])}_${reportStamp()}`}
 async function chooseReportsFolder(){
  if(!window.showDirectoryPicker){alert('این مرورگر امکان ذخیره مستقیم در پوشه انتخابی را ندارد. خروجی‌ها به پوشه دانلودها می‌روند.');return false}
- try{reportDirectoryHandle=await window.showDirectoryPicker({id:'studyflow-reports',mode:'readwrite'});alert('پوشه انتخاب شد. از این به بعد گزارش‌ها مستقیماً در همین پوشه ذخیره می‌شوند.');return true}
+ try{reportDirectoryHandle=await window.showDirectoryPicker({id:'studyflow-reports',mode:'readwrite'});toast('پوشه انتخاب شد ✓');return true}
  catch(e){if(e.name!=='AbortError')alert('انتخاب پوشه انجام نشد: '+e.message);return false}
 }
 async function saveReportBlob(blob,extension){
  if(!reportDirectoryHandle&&window.showDirectoryPicker){const ok=await chooseReportsFolder();if(!ok){downloadBlob(blob,reportBaseName()+'.'+extension);return}}
  if(reportDirectoryHandle){
-  try{let perm=await reportDirectoryHandle.queryPermission({mode:'readwrite'});if(perm!=='granted')perm=await reportDirectoryHandle.requestPermission({mode:'readwrite'});if(perm==='granted'){const fh=await reportDirectoryHandle.getFileHandle(reportBaseName()+'.'+extension,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();alert('گزارش در پوشه انتخاب‌شده ذخیره شد.');return}}
+  try{let perm=await reportDirectoryHandle.queryPermission({mode:'readwrite'});if(perm!=='granted')perm=await reportDirectoryHandle.requestPermission({mode:'readwrite'});if(perm==='granted'){const fh=await reportDirectoryHandle.getFileHandle(reportBaseName()+'.'+extension,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();toast('گزارش در پوشه انتخاب‌شده ذخیره شد ✓');return}}
   catch(e){console.warn('Folder save failed; using browser download.',e)}
  }
  downloadBlob(blob,reportBaseName()+'.'+extension);
 }
 /* ====== گزارش‌ها: داده‌ی مشترک، اکسل و PDF ====== */
 const REPORT_FONT='Segoe UI'; // فونت فایل اکسل (روی ویندوز و مک موجود است و فارسی را تمیز نشان می‌دهد)
+const studentInfo=()=>{try{return JSON.parse(localStorage.getItem('sp-student')||'{}')}catch(e){return{}}};
 const faDigits=s=>String(s??'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const subjectColor=s=>SUBJECT_COLOR_MAP[s]||'#9B83FF';
 const hexShade=(hex,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
@@ -295,7 +408,7 @@ function weekReportData(){
   byParts:[...used].sort((a,b)=>b[1].parts-a[1].parts||b[1].tests-a[1].tests),
   unused:Object.entries(subj).filter(([,v])=>!v.parts&&!v.minutes).map(([s])=>s),
   range:`${fmtDate(dates[0],{month:true})} تا ${fmtDate(dates[6],{month:true,year:true})}`,
-  today:fmtDate(new Date(),{month:true,year:true}),note:(weekData.note||'').trim()};
+  student:[studentInfo().name,studentInfo().grade].filter(Boolean).join(' • '),today:fmtDate(new Date(),{month:true,year:true}),note:(weekData.note||'').trim()};
 }
 
 /* ---------- اکسل ---------- */
@@ -326,7 +439,7 @@ function createStyleBook(font){
  return{style,xml};
 }
 function createSheet({tab='7C5CFF',cols=[],freeze=0,selected=false}={}){
- const rows=new Map(),merges=[],cfs=[];
+ const rows=new Map(),merges=[],cfs=[],breaks=[];
  const row=r=>{let x=rows.get(r);if(!x){x={ht:null,cells:new Map()};rows.set(r,x)}return x};
  const colName=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
  const cellXml=(ref,c)=>{
@@ -342,32 +455,33 @@ function createSheet({tab='7C5CFF',cols=[],freeze=0,selected=false}={}){
    for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const a=r===r1&&c===c1;sh.set(r,c,a?val:'',s,a?kind:'blank',a?f:undefined)}
    if(r1!==r2||c1!==c2)merges.push(`${colName(c1)}${r1}:${colName(c2)}${r2}`);
   },
+  breakBefore:r=>{breaks.push(r-1)},
   bar(sqref,color,max,showValue=true){cfs.push({sqref,color,max:Math.max(1,max),showValue})},
   xml(){
    const rs=[...rows.keys()].sort((a,b)=>a-b).map(r=>{const x=rows.get(r);return`<row r="${r}"${x.ht?` ht="${x.ht}" customHeight="1"`:''}>${[...x.cells.keys()].sort((a,b)=>a-b).map(c=>cellXml(colName(c)+r,x.cells.get(c))).join('')}</row>`}).join('');
    const pane=freeze?`<pane ySplit="${freeze}" topLeftCell="A${freeze+1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${freeze+1}" sqref="A${freeze+1}"/>`:'';
    const cfX=cfs.map((c,i)=>`<conditionalFormatting sqref="${c.sqref}"><cfRule type="dataBar" priority="${i+1}"><dataBar${c.showValue?'':' showValue="0"'}><cfvo type="num" val="0"/><cfvo type="num" val="${c.max}"/><color rgb="FF${c.color.replace('#','').toUpperCase()}"/></dataBar></cfRule></conditionalFormatting>`).join('');
-   return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FF${tab}"/><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView rightToLeft="1" showGridLines="0"${selected?' tabSelected="1"':''} workbookViewId="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="22"/><cols>${cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rs}</sheetData>${merges.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}${cfX}<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+   return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FF${tab}"/><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView rightToLeft="1" showGridLines="0"${selected?' tabSelected="1"':''} workbookViewId="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="22"/><cols>${cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rs}</sheetData>${merges.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}${cfX}<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>${breaks.length?`<rowBreaks count="${breaks.length}" manualBreakCount="${breaks.length}">${breaks.map(b=>`<brk id="${b}" max="16383" man="1"/>`).join('')}</rowBreaks>`:''}</worksheet>`;
   }};
  return sh;
 }
 function buildWorkbook(){
  const d=weekReportData(),fa=faDigits,{dates,parts,all,total,tests,dayTotals}=d;
- const P={ink:'22243D',muted:'7A7F9E',line:'D9DCEF',rule:'8E97D0',navy:'1E2147',navy2:'2C3066',violet:'6C54E8',soft:'EEEBFF',soft2:'E2F0FF',zebra:'F8F9FE',white:'FFFFFF'};
+ const P={ink:'1B2740',muted:'5F6B85',line:'CBD3E1',rule:'7F8FB0',navy:'1F3A6E',navy2:'1F3A6E',violet:'2F4F8F',soft:'E8EDF6',soft2:'F1F4F9',zebra:'F7F9FC',white:'FFFFFF'};
  const thin=['thin',P.line],all4={l:thin,r:thin,t:thin,b:thin};
  const book=createStyleBook(REPORT_FONT),S=book.style;
  const lines=(t,w)=>Math.max(1,String(t||'').split('\n').reduce((n,l)=>n+Math.ceil((l.length||1)/w),0));
- const titleS=S({sz:20,b:1,color:P.white,fill:P.navy,indent:1}),subS=S({sz:11,color:'C9CDF5',fill:P.navy2,indent:1});
+ const titleS=S({sz:20,b:1,color:P.white,fill:P.navy,indent:1}),subS=S({sz:11,color:'DCE4F3',fill:P.navy2,indent:1});
  const headS=S({sz:11,b:1,color:P.white,fill:P.violet,h:'center',bd:{l:['thin',P.white],r:['thin',P.white],t:['thin',P.white],b:['thin',P.white]}});
  const sectionS=S({sz:13,b:1,color:P.navy2,bd:{b:['medium',P.violet]},indent:1});
  const footS=S({sz:9,color:P.muted,h:'center'});
 
  /* --- شیت ۱: برنامه هفتگی --- */
- const s1=createSheet({tab:'7C5CFF',cols:[17,20,40,13,12,48],freeze:4,selected:true});
- s1.merge(1,1,1,6,'برنامه مطالعاتی هفتگی',titleS);s1.height(1,46);
- s1.merge(2,1,2,6,fa(`${d.range}   •   مجموع ${minsText(total)}   •   ${all.length} پارت   •   ${tests} تست`),subS);s1.height(2,26);
+ const s1=createSheet({tab:'1F3A6E',cols:[15,18,22,22,13,12,24,24],freeze:4,selected:true});
+ s1.merge(1,1,1,8,'برنامه مطالعاتی هفتگی',titleS);s1.height(1,46);
+ s1.merge(2,1,2,8,fa(`${d.student?d.student+'   |   ':''}${d.range}   •   مجموع ${minsText(total)}   •   ${all.length} پارت   •   ${tests} تست`),subS);s1.height(2,26);
  s1.height(3,8);
- ['روز هفته','درس','مبحث','مدت (دقیقه)','تعداد تست','توضیحات'].forEach((h,i)=>s1.set(4,i+1,h,headS));s1.height(4,30);
+ s1.set(4,1,'روز هفته',headS);s1.set(4,2,'درس',headS);s1.merge(4,3,4,4,'مبحث',headS);s1.set(4,5,'مدت (دقیقه)',headS);s1.set(4,6,'تعداد تست',headS);s1.merge(4,7,4,8,'توضیحات',headS);s1.height(4,30);
  let r=5;const first=r;
  DAYS.forEach((day,i)=>{
   const list=parts[i]&&parts[i].length?parts[i]:[null],start=r;
@@ -376,17 +490,17 @@ function buildWorkbook(){
    if(p){
     const c=subjectColor(p.subject).slice(1);
     s1.set(r,2,p.subject,S({sz:11,b:1,color:P.ink,fill:c,h:'center',bd}));
-    s1.set(r,3,p.topic||'',S({sz:11,fill:bg,bd,indent:1}));
-    s1.set(r,4,Number(p.duration)||0,S({sz:11,b:1,color:P.navy2,fill:bg,h:'center',bd,fmt:'0'}),'n');
-    s1.set(r,5,Number(p.tests)||0,S({sz:11,fill:bg,h:'center',bd,fmt:'0;-0;"—"'}),'n');
-    s1.set(r,6,p.details||'',S({sz:10,color:'4A4E6E',fill:bg,bd,indent:1}));
-    s1.height(r,Math.min(200,Math.max(34,Math.max(lines(p.topic,36),lines(p.details,46))*17+12)));
+    s1.merge(r,3,r,4,p.topic||'',S({sz:11,fill:bg,bd,indent:1}));
+    s1.set(r,5,Number(p.duration)||0,S({sz:11,b:1,color:P.navy2,fill:bg,h:'center',bd,fmt:'0'}),'n');
+    s1.set(r,6,Number(p.tests)||0,S({sz:11,fill:bg,h:'center',bd,fmt:'0;-0;"—"'}),'n');
+    s1.merge(r,7,r,8,p.details||'',S({sz:10,color:'4A4E6E',fill:bg,bd,indent:1}));
+    s1.height(r,Math.min(200,Math.max(34,Math.max(lines(p.topic,40),lines(p.details,46))*17+12)));
    }else{
     s1.set(r,2,'—',S({sz:11,color:P.muted,fill:bg,h:'center',bd}));
-    s1.set(r,3,'بدون پارت',S({sz:10,i:1,color:P.muted,fill:bg,bd,indent:1}));
-    s1.set(r,4,0,S({sz:11,color:P.muted,fill:bg,h:'center',bd,fmt:'0;-0;"—"'}),'n');
+    s1.merge(r,3,r,4,'بدون پارت',S({sz:10,i:1,color:P.muted,fill:bg,bd,indent:1}));
     s1.set(r,5,0,S({sz:11,color:P.muted,fill:bg,h:'center',bd,fmt:'0;-0;"—"'}),'n');
-    s1.set(r,6,'',S({sz:10,fill:bg,bd}));
+    s1.set(r,6,0,S({sz:11,color:P.muted,fill:bg,h:'center',bd,fmt:'0;-0;"—"'}),'n');
+    s1.merge(r,7,r,8,'',S({sz:10,fill:bg,bd}));
     s1.height(r,30);
    }
    r++;
@@ -394,26 +508,26 @@ function buildWorkbook(){
   s1.merge(start,1,r-1,1,fa(`${day}\n${fmtDate(dates[i])}`),S({sz:12,b:1,color:P.navy2,fill:i%2?P.soft2:P.soft,h:'center',bd:{l:thin,r:thin,b:thin,t:['medium',P.rule]}}));
  });
  const last=r-1,maxMin=Math.max(...all.map(p=>Number(p.duration)||0),1);
- s1.bar(`D${first}:D${last}`,'9B83FF',maxMin);
+ s1.bar(`E${first}:E${last}`,'6F8CC4',maxMin);
  const totBd={l:['thin',P.navy],r:['thin',P.navy],t:['medium',P.navy],b:['thin',P.navy]};
- s1.merge(r,1,r,3,'جمع کل هفته',S({sz:12,b:1,color:P.white,fill:P.navy,bd:totBd,indent:1}));
- s1.set(r,4,total,S({sz:12,b:1,color:P.white,fill:P.navy,h:'center',bd:totBd,fmt:'0'}),'f',`SUM(D${first}:D${last})`);
- s1.set(r,5,tests,S({sz:12,b:1,color:P.white,fill:P.navy,h:'center',bd:totBd,fmt:'0'}),'f',`SUM(E${first}:E${last})`);
- s1.set(r,6,fa(minsText(total)),S({sz:11,b:1,color:P.white,fill:P.navy,bd:totBd,indent:1}));s1.height(r,32);
- r+=2;s1.merge(r,1,r,6,fa(`ساخته‌شده با برنامه‌ریز مطالعه • ${d.today}`),footS);
+ s1.merge(r,1,r,4,'جمع کل هفته',S({sz:12,b:1,color:P.white,fill:P.navy,bd:totBd,indent:1}));
+ s1.set(r,5,total,S({sz:12,b:1,color:P.white,fill:P.navy,h:'center',bd:totBd,fmt:'0'}),'f',`SUM(E${first}:E${last})`);
+ s1.set(r,6,tests,S({sz:12,b:1,color:P.white,fill:P.navy,h:'center',bd:totBd,fmt:'0'}),'f',`SUM(F${first}:F${last})`);
+ s1.merge(r,7,r,8,fa(minsText(total)),S({sz:11,b:1,color:P.white,fill:P.navy,bd:totBd,indent:1}));s1.height(r,32);
+ const o=r+3;s1.breakBefore(o);
 
  /* --- شیت ۲: تحلیل برنامه --- */
- const s2=createSheet({tab:'3B9BFF',cols:[15,15,15,15,15,15,15,15]});
- s2.merge(1,1,1,8,'تحلیل برنامه هفتگی',titleS);s2.height(1,46);
- s2.merge(2,1,2,8,fa(d.range),subS);s2.height(2,26);s2.height(3,12);
- const kpis=[['کل زمان هفته',fa(minsText(total)),'زمان هدف برنامه‌ریزی‌شده','7C5CFF'],['تعداد پارت',fa(all.length),'پارت مطالعاتی','3B9BFF'],['تعداد تست',fa(tests),'تست برنامه‌ریزی‌شده','F2A33A'],['میانگین روزانه',fa(minsText(d.avg)),'زمان مطالعه در هر روز','2FBF94']];
+ const s2=s1;
+ s2.merge(o,1,o,8,'تحلیل برنامه هفتگی',titleS);s2.height(o,46);
+ s2.merge(o+1,1,o+1,8,fa((d.student?d.student+'   |   ':'')+d.range),subS);s2.height(o+1,26);s2.height(o+2,12);
+ const kpis=[['کل زمان هفته',fa(minsText(total)),'زمان هدف برنامه‌ریزی‌شده','1F3A6E'],['تعداد پارت',fa(all.length),'پارت مطالعاتی','2F6DB5'],['تعداد تست',fa(tests),'تست برنامه‌ریزی‌شده','8A6D1F'],['میانگین روزانه',fa(minsText(d.avg)),'زمان مطالعه در هر روز','2E7D5B']];
  kpis.forEach(([l,v,sub,c],k)=>{
   const c1=1+k*2,w=['medium',P.white],base={l:w,r:w};
-  s2.merge(4,c1,4,c1+1,l,S({sz:10,color:P.muted,fill:'F6F5FF',h:'center',bd:{...base,t:['thick',c]}}));
-  s2.merge(5,c1,5,c1+1,v,S({sz:17,b:1,color:P.navy2,fill:'F6F5FF',h:'center',bd:base}));
-  s2.merge(6,c1,6,c1+1,sub,S({sz:9,color:P.muted,fill:'F6F5FF',h:'center',bd:base}));
+  s2.merge(o+3,c1,o+3,c1+1,l,S({sz:10,color:P.muted,fill:'F3F6FB',h:'center',bd:{...base,t:['thick',c]}}));
+  s2.merge(o+4,c1,o+4,c1+1,v,S({sz:17,b:1,color:P.navy2,fill:'F3F6FB',h:'center',bd:base}));
+  s2.merge(o+5,c1,o+5,c1+1,sub,S({sz:9,color:P.muted,fill:'F3F6FB',h:'center',bd:base}));
  });
- s2.height(4,26);s2.height(5,42);s2.height(6,24);s2.height(7,16);
+ s2.height(o+3,26);s2.height(o+4,42);s2.height(o+5,24);s2.height(o+6,16);
  const table=(r0,title,labelHead)=>{
   s2.merge(r0,1,r0,8,title,sectionS);s2.height(r0,30);s2.height(r0+1,6);
   const h=r0+2;
@@ -429,11 +543,11 @@ function buildWorkbook(){
   s2.merge(r,7,r,8,v,S({sz:11,fill:bg,h:'center',bd:all4,fmt:';;;'}),'n');
   s2.height(r,26);
  };
- let q=table(8,'زمان اختصاص‌یافته به هر روز','روز');
+ let q=table(o+7,'زمان اختصاص‌یافته به هر روز','روز');
  const maxDay=Math.max(...dayTotals,1);
  DAYS.forEach((day,i)=>{
   timeRow(q,fa(`${day} — ${fmtDate(dates[i])}`),S({sz:11,b:1,color:P.navy2,fill:i%2?P.soft2:P.soft,bd:all4,indent:1}),dayTotals[i],'9B83FF',i);
-  s2.bar(`G${q}:H${q}`,'8E7BFF',maxDay,false);q++;
+  s2.bar(`G${q}:H${q}`,'6F8CC4',maxDay,false);q++;
  });
  q+=1;
  if(d.byTime.length){
@@ -476,13 +590,13 @@ function buildWorkbook(){
  }
  q+=1;s2.merge(q,1,q,8,fa(`ساخته‌شده با برنامه‌ریز مطالعه • ${d.today}`),footS);
 
- const ct='<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+ const ct='<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
  return zipStore([
   {name:'[Content_Types].xml',data:ct},
   {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
-  {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets><sheet name="برنامه هفتگی" sheetId="1" r:id="rId1"/><sheet name="تحلیل برنامه" sheetId="2" r:id="rId2"/></sheets></workbook>'},
-  {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
-  {name:'xl/styles.xml',data:book.xml()},{name:'xl/worksheets/sheet1.xml',data:s1.xml()},{name:'xl/worksheets/sheet2.xml',data:s2.xml()}
+  {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets><sheet name="برنامه و تحلیل" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+  {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:'xl/styles.xml',data:book.xml()},{name:'xl/worksheets/sheet1.xml',data:s1.xml()}
  ]);
 }
 async function exportExcel(){await saveReportBlob(buildWorkbook(),'xlsx')}
@@ -499,19 +613,19 @@ function buildPrintReport(){
   return`<div class="rp-day"><div class="rp-dayhead"><div class="rp-dayline"><span class="rp-dayname">${day}</span><span class="rp-daydate">${esc(fmtDate(dates[i]))}</span></div>${dayTotals[i]?`<div class="rp-daytotal">${esc(fa(minsText(dayTotals[i])))}</div>`:''}</div>${cards||'<div class="rp-empty">بدون پارت</div>'}</div>`;
  }).join('');
  const maxDay=Math.max(...dayTotals,1),maxSub=Math.max(...d.byTime.map(([,v])=>v.minutes),1);
- const dayBars=DAYS.map((day,i)=>`<div class="rp-bar"><span>${day}</span><div class="rp-track"><div class="rp-fill" style="width:${100*dayTotals[i]/maxDay}%;background:linear-gradient(90deg,#7C5CFF,#3B9BFF)"></div></div><b>${dayTotals[i]?esc(fa(minsText(dayTotals[i]))):'—'}</b></div>`).join('');
+ const dayBars=DAYS.map((day,i)=>`<div class="rp-bar"><span>${day}</span><div class="rp-track"><div class="rp-fill" style="width:${100*dayTotals[i]/maxDay}%;background:linear-gradient(90deg,#1F3A6E,#5B86C5)"></div></div><b>${dayTotals[i]?esc(fa(minsText(dayTotals[i]))):'—'}</b></div>`).join('');
  const subBars=d.byTime.map(([s,v])=>{const c=subjectColor(s);return`<div class="rp-bar"><span>${esc(s)}</span><div class="rp-track"><div class="rp-fill" style="width:${100*v.minutes/maxSub}%;background:${c}"></div></div><b>${esc(fa(minsText(v.minutes)))}<em>${esc(fa(total?Math.round(100*v.minutes/total):0))}٪</em></b></div>`}).join('')||'<div class="rp-empty">هنوز زمانی ثبت نشده</div>';
  const rows=d.byParts.map(([s,v])=>`<tr><td><i class="rp-dot" style="background:${subjectColor(s)}"></i>${esc(s)}</td><td>${esc(fa(v.parts))}</td><td>${esc(fa(v.tests))}</td><td>${esc(fa(minsText(v.minutes)))}</td></tr>`).join('');
  const kpi=(l,v,c)=>`<div class="rp-kpi" style="--k:${c}"><span>${l}</span><b>${esc(fa(v))}</b></div>`;
  return`<div class="rp">
-<section class="rp-page">${head('برنامه مطالعاتی هفتگی',d.range,chip(minsText(total),'کل هفته')+chip(all.length,'پارت')+chip(tests,'تست'))}<div class="rp-week">${week}</div>${foot(1)}</section>
-<section class="rp-page">${head('تحلیل برنامه هفتگی',d.range)}
-<div class="rp-kpis">${kpi('کل زمان هفته',minsText(total),'#7C5CFF')}${kpi('تعداد پارت',all.length,'#3B9BFF')}${kpi('تعداد تست',tests,'#F2A33A')}${kpi('میانگین روزانه',minsText(d.avg),'#2FBF94')}</div>
+<section class="rp-page">${head('برنامه مطالعاتی هفتگی',(d.student?d.student+'  |  ':'')+d.range,chip(minsText(total),'کل هفته')+chip(all.length,'پارت')+chip(tests,'تست'))}<div class="rp-week">${week}</div>${foot(1)}</section>
+<section class="rp-page">${head('تحلیل برنامه هفتگی',(d.student?d.student+'  |  ':'')+d.range)}
+<div class="rp-kpis">${kpi('کل زمان هفته',minsText(total),'#1F3A6E')}${kpi('تعداد پارت',all.length,'#2F6DB5')}${kpi('تعداد تست',tests,'#8A6D1F')}${kpi('میانگین روزانه',minsText(d.avg),'#2E7D5B')}</div>
 <div class="rp-cols">
  <div><div class="rp-box"><h3>زمان هر روز</h3>${dayBars}</div>${d.note?`<div class="rp-box" style="margin-top:8px"><h3>نوت و تکالیف</h3><div class="rp-note">${esc(d.note)}</div></div>`:''}</div>
  <div class="rp-box"><h3>توزیع زمان بین درس‌ها</h3>${subBars}${d.unused.length?`<div class="rp-zero">بدون برنامه: ${esc(d.unused.join('، '))}</div>`:''}</div>
  <div class="rp-box"><h3>آمار پارت و تست هر درس</h3>${rows?`<table class="rp-table"><thead><tr><th>درس</th><th>پارت</th><th>تست</th><th>زمان</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>جمع</td><td>${esc(fa(all.length))}</td><td>${esc(fa(tests))}</td><td>${esc(fa(minsText(total)))}</td></tr></tfoot></table>`:'<div class="rp-empty">هنوز پارت یا تستی ثبت نشده</div>'}</div>
-</div>${foot(2)}</section></div>`;
+</div><div class="rp-sign"><div>امضای دانش‌آموز</div><div>امضای ولی</div><div>تأیید مشاور / معلم</div></div>${foot(2)}</section></div>`;
 }
 function fillPrintReport(){$('printReport').innerHTML=buildPrintReport()}
 async function exportPDF(){
@@ -537,8 +651,32 @@ $('pdfBtn').onclick=exportPDF;
 $('imageBtn').onclick=exportScheduleImage;
 $('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable=true]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)redo();else undo()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}});
-$('weekGrid').addEventListener('pointerover',e=>{const card=e.target.closest('.part');if(!card)return;const subject=card.dataset.subject;$('weekGrid').querySelectorAll('.part').forEach(el=>el.classList.toggle(el.dataset.subject===subject?'subject-match':'subject-dim',true))});
-$('weekGrid').addEventListener('pointerout',e=>{const card=e.target.closest('.part');if(!card||card.contains(e.relatedTarget))return;$('weekGrid').querySelectorAll('.part').forEach(el=>el.classList.remove('subject-match','subject-dim'))});
+$('weekGrid').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const card=e.target.closest('.part');if(!card)return;const subject=card.dataset.subject;$('weekGrid').querySelectorAll('.part').forEach(el=>el.classList.toggle(el.dataset.subject===subject?'subject-match':'subject-dim',true))});
+$('weekGrid').addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const card=e.target.closest('.part');if(!card||card.contains(e.relatedTarget))return;$('weekGrid').querySelectorAll('.part').forEach(el=>el.classList.remove('subject-match','subject-dim'))});
+
+/* ===== لایه‌ی کاربرپسند ===== */
+const toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
+let toastTimer;function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2800)}
+function refreshWho(){const o=studentInfo(),has=!!(o.name||o.grade);$('exportWho').classList.toggle('empty-name',!has);$('exportWhoText').textContent=has?'برای: '+[o.name,o.grade].filter(Boolean).join(' • '):'نام دانش‌آموز هنوز ثبت نشده؛ برای مدرسه و مشاور بهتر است وارد شود.';$('exportWhoBtn').textContent=has?'تغییر':'ثبت نام'}
+function openSheet(id){if(id==='exportSheet')refreshWho();if(id==='moreSheet')syncThemeChips();$(id).classList.add('show')}
+function openStudent(){const o=studentInfo();$('stName').value=o.name||'';$('stGrade').value=o.grade||'';$('studentModal').classList.add('show')}
+$('openExport').onclick=()=>openSheet('exportSheet');
+$('openMore').onclick=()=>openSheet('moreSheet');
+$('studentBtn').onclick=openStudent;
+$('exportWhoBtn').onclick=()=>{$('exportSheet').classList.remove('show');openStudent()};
+$('stCancel').onclick=()=>$('studentModal').classList.remove('show');
+$('stSave').onclick=()=>{localStorage.setItem('sp-student',JSON.stringify({name:$('stName').value.trim(),grade:$('stGrade').value.trim()}));$('studentModal').classList.remove('show');toast('نام و پایه ذخیره شد ✓')};
+['stName','stGrade'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('stSave').click()}}));
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal-backdrop').classList.remove('show'));
+document.querySelectorAll('.sheet-item').forEach(b=>b.addEventListener('click',()=>b.closest('.modal-backdrop').classList.remove('show')));
+['exportSheet','moreSheet','studentModal','noteModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).classList.remove('show')}));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('partModal').classList.contains('show'))closePart();document.querySelectorAll('.modal-backdrop.show').forEach(m=>m.classList.remove('show'))});
+if(!window.showDirectoryPicker)$('folderBtn').style.display='none';
+document.querySelectorAll('#durChips .chip').forEach(c=>c.onclick=()=>{$('duration').value=c.dataset.d});
+['topic','duration','tests'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('savePart').click()}}));
+$('weekGrid').addEventListener('click',e=>{if(e.target.closest('button'))return;const c=e.target.closest('.part');if(c)openPart(+c.dataset.day,+c.dataset.index)});
+$('weekGrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('part'))openPart(+e.target.dataset.day,+e.target.dataset.index)});
 
 (async()=>{try{await openDB();let saved=localStorage.getItem('sp-theme');if(themes.includes(saved)){themeIndex=themes.indexOf(saved);document.body.dataset.theme=saved}weekStart=startOfSaturday(new Date());await refreshWeek();}catch(e){alert('مرورگر امکان ذخیره‌سازی محلی را فراهم نکرد. لطفاً در مرورگر اصلی گوشی یا لپ‌تاپ باز کن.')}})();
 </script>
