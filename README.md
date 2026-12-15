@@ -1,291 +1,244 @@
-<div align="center">
+::: {align="center"}
+`<img src="https://capsule-render.vercel.app/api?type=venom&height=220&color=0:111827,45:312E81,75:4F46E5,100:0891B2&text=StudyFlow&fontColor=FFFFFF&fontSize=76&fontAlignY=40&desc=Plan%20your%20week.%20Build%20your%20momentum.&descAlignY=63&descSize=17&animation=fadeIn" width="100%" alt="StudyFlow" />`{=html}
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=230&color=0:111827,40:312E81,75:4F46E5,100:0891B2&text=StudyFlow&fontColor=FFFFFF&fontSize=76&fontAlignY=40&desc=Plan%20your%20week.%20Make%20it%20count.&descAlignY=62&descSize=19&animation=fadeIn" width="100%" alt="StudyFlow" />
+### A focused workspace for planning your study week.
 
-<br />
+Organize your subjects, shape your weekly workload, and review your plan
+--- in one lightweight web app.
 
-### A thoughtful space for your weekly study plan.
+`<br />`{=html}
 
-Plan your subjects, organize your time, understand your workload, and keep your week under control — all in one simple web app.
+[![Open
+StudyFlow](https://img.shields.io/badge/OPEN%20STUDYFLOW-LAUNCH%20APP-4F46E5?style=for-the-badge&labelColor=111827)](https://armanpourheydari.github.io/study-planner-app/)
+[![Source
+Code](https://img.shields.io/badge/GITHUB-SOURCE%20CODE-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/armanpourheydari/study-planner-app)
 
-<br />
+`<br />`{=html}
 
-<a href="https://armanpourheydari.github.io/study-planner-app/">
-  <img src="https://img.shields.io/badge/✦%20OPEN%20STUDYFLOW-LAUNCH%20APP-4F46E5?style=for-the-badge&labelColor=111827" alt="Open StudyFlow" />
-</a>
-&nbsp;
-<a href="https://github.com/armanpourheydari/study-planner-app">
-  <img src="https://img.shields.io/badge/GITHUB-VIEW%20SOURCE-24292F?style=for-the-badge&logo=github&logoColor=white" alt="View source on GitHub" />
-</a>
+[🇮🇷 فارسی](README.fa.md) · **🇬🇧 English**
 
-<br /><br />
+`<br />`{=html}
 
-<img src="https://img.shields.io/badge/Interface-Persian%20%7C%20RTL-0F766E?style=flat-square" alt="Persian RTL" />
-<img src="https://img.shields.io/badge/Calendar-Solar%20Hijri-0F766E?style=flat-square" alt="Solar Hijri" />
-<img src="https://img.shields.io/badge/Storage-Local%20first-0F766E?style=flat-square" alt="Local first" />
-<img src="https://img.shields.io/badge/License-MIT-0F766E?style=flat-square" alt="MIT License" />
+![Persian
+RTL](https://img.shields.io/badge/Interface-Persian%20%7C%20RTL-0F766E?style=flat-square)
+![Solar
+Hijri](https://img.shields.io/badge/Calendar-Solar%20Hijri-0F766E?style=flat-square)
+![Local
+First](https://img.shields.io/badge/Storage-Local%20First-0F766E?style=flat-square)
+![MIT
+License](https://img.shields.io/badge/License-MIT-0F766E?style=flat-square)
 
-<br /><br />
+**No account or installation required. Open the app and start
+planning.**
+:::
 
-**No installation. No account. Open the app and start planning.**
+------------------------------------------------------------------------
 
-</div>
+## ✦ About
 
----
+**StudyFlow** is a weekly study-planning application designed to make
+organizing schoolwork clearer and more manageable.
 
-## ✦ Welcome to StudyFlow
+It brings your weekly schedule, study blocks, subject allocation, notes,
+and planning insights together in one place. The goal is simple: help
+you make a realistic plan, understand how your time is distributed, and
+make adjustments when the week does not go as expected.
 
-StudyFlow is a weekly study planner built to make planning feel less like another chore and more like having a clear direction.
+StudyFlow is a **planner**, not a study-completion tracker. It focuses
+on the structure and workload of your plan rather than claiming to
+measure how much you have learned.
 
-Create study blocks, arrange them across your week, set time and practice-question targets, and use the built-in analysis to see how your planned workload is distributed.
+## ✨ Features
 
-Whether you're organizing a demanding school week or simply trying to build a more consistent routine, StudyFlow gives your plans a clear home.
-
-<div align="center">
-
-### Your plan starts here.
-
-**[↗ Open the live application](https://armanpourheydari.github.io/study-planner-app/)**
-
-</div>
-
-## ✨ What you can do
-
+```{=html}
 <table>
+```
+```{=html}
 <tr>
+```
+```{=html}
 <td width="50%" valign="top">
+```
+### 🗓️ Weekly planning
 
-### 🗓️ Plan your week
-- Organize all seven days, Saturday through Friday.
-- Add, edit, and remove study blocks.
-- Set a subject, topic, target duration, and test count.
-- Add optional explanations to each block.
-- Drag and drop blocks to rearrange your schedule.
-- Move blocks between days.
-- Repeat a study block on additional days.
-- Copy the previous week's plan or start fresh.
+-   Plan all seven days of the week.
+-   Add multiple study blocks to each day.
+-   Set a subject, topic, duration, and optional explanation for each
+    block.
+-   Reorder blocks with drag and drop.
+-   Move blocks between days.
+-   Copy the previous week's plan.
+-   Start a fresh week when needed.
 
+```{=html}
 </td>
+```
+```{=html}
 <td width="50%" valign="top">
+```
+### 📊 Planning insights
 
-### 📊 Understand your workload
-- See your total planned study time.
-- Review the number of study blocks.
-- Check your average planned time per day.
-- Compare time allocation across days.
-- See how your planned time is distributed between subjects.
-- Review subject-level study-block and test counts.
-- Explore your study calendar.
+-   Review total planned study time.
+-   See daily and weekly study-time summaries.
+-   Check average daily study time.
+-   Review how time is distributed across subjects.
+-   Identify days or subjects that need attention.
+-   Compare the current week with the previous one.
+-   View daily and weekly evaluations separately.
 
+```{=html}
 </td>
+```
+```{=html}
 </tr>
+```
+```{=html}
 <tr>
+```
+```{=html}
 <td width="50%" valign="top">
+```
+### 📝 Notes and workflow
 
-### 🎨 Make it yours
-- Choose between five themes: School, Light, Dark, Space, and Glass.
-- Save your name and grade for reports.
-- Write weekly notes and homework reminders.
-- Use a responsive interface on desktop or mobile.
-- Work with a Persian, right-to-left interface and Solar Hijri dates.
+-   Keep short notes for homework and reminders.
+-   Undo and redo recent changes.
+-   Manage a subject-based weekly schedule.
+-   Use distinct subject colors to scan the plan quickly.
+-   Copy or reset weekly plans without rebuilding everything.
 
+```{=html}
 </td>
+```
+```{=html}
 <td width="50%" valign="top">
+```
+### 📤 Export and backup
 
-### 🧰 Keep control of your plans
-- Undo and redo recent changes.
-- Save your plans automatically in the browser.
-- Export a backup of your saved weeks.
-- Restore your data from a backup.
-- Import a selected week from a backup.
-- Keep a recovery snapshot as an additional safety net.
+-   Export your weekly plan to Excel.
+-   Create PDF and image outputs.
+-   Save a backup of your planning data.
+-   Restore data from a backup.
+-   Use exports for printing, reviewing, or sharing.
 
+```{=html}
 </td>
+```
+```{=html}
 </tr>
+```
+```{=html}
 </table>
+```
+## 🎯 Built around your weekly routine
 
-## 📤 Take your plan with you
+StudyFlow includes a default set of school subjects:
 
-Your weekly plan isn't stuck inside the app. Create useful outputs for printing, reviewing, or sharing.
+  ------------------- --------------- -------------
+  فارسی               عربی            دینی
+  زبان خارجه          فیزیک           حسابان
+  شیمی                هندسه           زمین‌شناسی
+  انسان و محیط زیست   آمار و احتمال   آزمون هفتگی
+  تاریخ معاصر                         
+  ------------------- --------------- -------------
 
-| Export | Includes |
-|:--|:--|
-| 📄 **PDF** | A print-ready weekly plan and analysis |
-| 📊 **Excel** | An editable workbook with the schedule and analysis |
-| 🖼️ **PNG** | An image of your weekly schedule |
-| ✦ **Weekly card** | A compact visual summary of your week |
-| 🗂️ **Backup** | A file containing your saved planning data |
+The subject list and the weekly schedule are intended to support a
+practical school-week workflow.
 
-In supported browsers, you can also choose a folder for saving exported reports.
+## 🚀 Get started
 
-## 🚀 Getting started
+### Use the hosted app
 
-### Use StudyFlow online
+The simplest way to use StudyFlow is through GitHub Pages:
 
-The easiest way to get started is to open the hosted application:
+::: {align="center"}
+[![Launch
+StudyFlow](https://img.shields.io/badge/LAUNCH%20THE%20APP-Open%20in%20your%20browser-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://armanpourheydari.github.io/study-planner-app/)
+:::
 
-<div align="center">
+### Run locally
 
-<a href="https://armanpourheydari.github.io/study-planner-app/">
-  <img src="https://img.shields.io/badge/OPEN%20THE%20WEB%20APP-Click%20to%20start-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the web app" />
-</a>
+Clone the repository:
 
-<sub>Hosted with GitHub Pages · Works in a modern web browser</sub>
-
-</div>
-
-### Run it locally
-
-You can also download the project and open the app on your own device.
-
-```bash
+``` bash
 git clone https://github.com/armanpourheydari/study-planner-app.git
 cd study-planner-app
 ```
 
 Then open `index.html` in a modern browser.
 
-<details>
-<summary><strong>Do I need Node.js, npm, or a local server?</strong></summary>
+StudyFlow is built as a lightweight browser application. The basic local
+workflow does not require Node.js, npm, a build step, or a dedicated
+backend.
 
-No. StudyFlow is a browser-based application. You don't need a package manager, build process, backend, or installation wizard to run the HTML file locally.
+## 💾 Data and synchronization
 
-</details>
+StudyFlow follows a **local-first** approach.
 
-## 🧭 The workflow
+-   Your plans are stored in the browser on the device you use.
+-   You can use the app without creating an account.
+-   Local data is not automatically shared between devices.
+-   Use the backup and restore features to move data manually.
+-   An optional GitHub-based synchronization workflow can be used with a
+    separate private data repository.
 
-<div align="center">
+**Important:** Browser data can be lost if site data is cleared or the
+browser profile is removed. Keep backups of important plans.
 
-<table>
-<tr>
-<td align="center" width="25%">
-<h2>01</h2>
-<h3>📝 Plan</h3>
-<sub>Add subjects, topics, and time targets.</sub>
-</td>
-<td align="center" width="25%">
-<h2>02</h2>
-<h3>↔️ Arrange</h3>
-<sub>Organize study blocks across your week.</sub>
-</td>
-<td align="center" width="25%">
-<h2>03</h2>
-<h3>📈 Review</h3>
-<sub>Understand your planned workload.</sub>
-</td>
-<td align="center" width="25%">
-<h2>04</h2>
-<h3>📤 Export</h3>
-<sub>Print, share, or back up your plan.</sub>
-</td>
-</tr>
-</table>
+## 🧩 Technology
 
-</div>
+StudyFlow is intentionally lightweight and uses browser-native
+technologies.
 
-## 📚 Built-in subjects
+  Technology                  Purpose
+  --------------------------- ---------------------------------------
+  HTML                        Application structure
+  CSS                         Layout, responsive design, and themes
+  Vanilla JavaScript          Application logic and interactions
+  IndexedDB / Local Storage   Local persistence
+  Browser APIs                Export, file handling, and printing
 
-StudyFlow comes with a set of default school subjects:
+No frontend framework or bundler is required for the basic app.
 
-| Subject | Subject | Subject |
-|:--|:--|:--|
-| فارسی | عربی | دینی |
-| زبان خارجه | فیزیک | حسابان |
-| شیمی | هندسه | زمین‌شناسی |
-| انسان و محیط زیست | آمار و احتمال | آزمون هفتگی |
-| تاریخ معاصر | | |
+## 🧭 Design principles
 
-## 🔐 Your data, your device
+-   **Clarity:** Keep the weekly plan easy to scan.
+-   **Flexibility:** Make it simple to rearrange a plan as priorities
+    change.
+-   **Useful feedback:** Separate daily evaluation from weekly
+    evaluation.
+-   **Ownership:** Keep planning data under the user's control.
+-   **Simplicity:** Avoid unnecessary setup and infrastructure.
 
-StudyFlow is designed around local-first storage.
+## ⚠️ Scope
 
-- Weekly plans are saved in the browser's **IndexedDB** database.
-- Preferences and profile details are stored in **Local Storage**.
-- No account or remote database is needed to use the app.
-- Your data belongs to the browser profile and device where you use StudyFlow.
-- Your plans are **not automatically synchronized** between devices.
-- Clearing browser site data may erase locally saved plans and preferences.
-
-### A good habit: keep a backup
-
-Use **More → Save backup** periodically. You can restore that file later or use it to transfer your plans to another device.
-
-The recovery snapshot is an additional safeguard, not a replacement for your own backup.
-
-## 🧱 Technology
-
-StudyFlow keeps its implementation lightweight by using browser-native technologies.
-
-| Technology | Role |
-|:--|:--|
-| **HTML5** | Application structure |
-| **CSS3** | Layout, responsive behavior, and themes |
-| **Vanilla JavaScript** | Application logic and interactions |
-| **IndexedDB** | Persistent storage for weekly plans |
-| **Local Storage** | Preferences and profile details |
-| **Canvas API** | Image generation |
-| **Browser Print API** | Printing and PDF workflow |
-| **File & Blob APIs** | Backup and report generation |
-
-No frontend framework, bundler, or backend service is required.
-
-## 🌱 Design principles
-
-| Principle | What it means in StudyFlow |
-|:--|:--|
-| **Clarity over clutter** | The weekly plan should be easy to scan and understand. |
-| **Flexibility** | Study blocks can be rearranged as plans change. |
-| **Useful insight** | Analysis makes planned workload visible without pretending to measure learning itself. |
-| **Local ownership** | Your plans remain in your browser, without requiring an account. |
-| **Simplicity** | A practical personal tool should not need a complicated setup. |
-
-## ⚠️ Scope & limitations
-
-- StudyFlow is a **planning tool**, not a study-completion tracker.
-- It does not automatically generate an optimized timetable.
-- It does not currently provide cloud synchronization or real-time collaboration.
-- Data is stored per browser profile and device. Use backup and restore to transfer it.
-- Folder selection for exports depends on browser support for the File System Access API.
-- The interface uses the Vazirmatn web font when available and falls back to system fonts if needed.
-
-## 🗂️ Repository structure
-
-```text
-study-planner-app/
-├── index.html
-├── study_planner_pages_ready.html
-├── LICENSE
-└── README.md
-```
+-   StudyFlow is intended for planning and reviewing planned workload.
+-   It does not automatically create an optimized timetable.
+-   It is not a learning analytics system and does not measure knowledge
+    retention.
+-   Local data belongs to the browser profile and device unless it is
+    backed up or synchronized.
+-   Cross-device synchronization depends on the optional GitHub workflow
+    and is not automatic.
 
 ## 📄 License
 
-StudyFlow is released under the **MIT License**.
+StudyFlow is released under the **MIT License**. See
+[`LICENSE`](LICENSE) for the full license text.
 
-You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions of the license.
+------------------------------------------------------------------------
 
-See the [`LICENSE`](LICENSE) file for the full license text.
-
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:312E81,50:4F46E5,100:0891B2" width="100%" alt="" />
+::: {align="center"}
+`<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:312E81,50:4F46E5,100:0891B2" width="100%" alt="" />`{=html}
 
 ### ✦ StudyFlow
 
 **Plan with purpose. Make room for progress.**
 
-<br />
-
 [🌐 Open the app](https://armanpourheydari.github.io/study-planner-app/)
-&nbsp; · &nbsp;
-[💻 Explore the source](https://github.com/armanpourheydari/study-planner-app)
-&nbsp; · &nbsp;
-[📄 MIT License](LICENSE)
+· [💻 Source
+code](https://github.com/armanpourheydari/study-planner-app) · [📄 MIT
+License](LICENSE)
 
-<br />
-
-<sub>Made to bring a little more clarity to every week.</sub>
-
-</div>
+`<sub>`{=html}Built to bring more clarity to every study
+week.`</sub>`{=html}
+:::
