@@ -19,7 +19,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px;align-items:start}.maincol{min-width:0}.sidecol{display:grid;gap:16px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.panel-head h2{font-size:14px;margin:0}.muted{color:var(--muted);font-size:11px}
 .week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
-.day{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0;min-height:215px;transition:.2s}.day.dragover{border-color:var(--accent);background:var(--glow)}.day-top{display:flex;justify-content:space-between;align-items:center;gap:4px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:9px}.day-name{font-size:12px;font-weight:700}.day-date{font-size:10px;color:var(--muted);margin-top:2px}.day-total{font-size:10px;color:var(--accent2);white-space:nowrap}.parts{display:grid;gap:7px}.part{position:relative;border:1px solid color-mix(in srgb,var(--subject-color,var(--line)) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--subject-color,var(--accent)) 15%,var(--panel)),var(--panel));border-radius:10px;padding:8px 8px 7px;cursor:grab;min-width:0;transition:border-color .15s,transform .15s}.part:active{cursor:grabbing}.part.subject-match{transform:translateY(-2px);border-color:var(--subject-color)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--subject-color) 65%,transparent),0 7px 22px color-mix(in srgb,var(--subject-color) 28%,transparent);filter:saturate(1.3)}.part.subject-dim{opacity:.28;filter:grayscale(.55)}.part-subject{font-size:10px;color:var(--subject-color,var(--accent2));margin-bottom:3px;font-weight:700}.part.drop-before:before,.part.drop-after:after{content:"";position:absolute;left:5px;right:5px;height:3px;border-radius:5px;background:var(--accent2);box-shadow:0 0 10px var(--accent2);z-index:3}.part.drop-before:before{top:-6px}.part.drop-after:after{bottom:-6px}.part-topic{font-size:11px;font-weight:600;overflow-wrap:anywhere}.part-meta{font-size:10px;color:var(--muted);margin-top:4px}.part-actions{display:flex;gap:5px;margin-top:6px;justify-content:flex-end}.mini{border:0;background:transparent;color:var(--muted);font-size:10px;padding:2px 4px}.mini:hover{color:var(--text)}.add-part{width:100%;border:1px dashed #454d75;background:transparent;color:var(--muted);border-radius:9px;padding:7px 4px;font-size:10px;margin-top:8px}.add-part:hover{border-color:var(--accent);color:var(--accent)}
+.day{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0;min-height:215px;transition:.2s}.day.dragover{border-color:var(--accent);background:var(--glow)}.day.exam-day .day-top{position:relative;isolation:isolate;background:rgba(220,53,69,.09);border-radius:9px;padding:7px 6px 9px;margin:-2px -2px 8px;border-bottom:1px solid rgba(220,53,69,.13)}.day.exam-day .day-top:after{content:"روز آزمون";position:absolute;inset:0;display:grid;place-items:center;color:rgba(220,53,69,.13);font-size:20px;font-weight:800;letter-spacing:1px;z-index:-1;pointer-events:none}.day.exam-day .day-name{color:#d94b5b}.day-top{display:flex;justify-content:space-between;align-items:center;gap:4px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:9px}.day-name{font-size:12px;font-weight:700}.day-date{font-size:10px;color:var(--muted);margin-top:2px}.day-total{font-size:10px;color:var(--accent2);white-space:nowrap}.parts{display:grid;gap:7px}.part{position:relative;border:1px solid color-mix(in srgb,var(--subject-color,var(--line)) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--subject-color,var(--accent)) 15%,var(--panel)),var(--panel));border-radius:10px;padding:8px 8px 7px;cursor:grab;min-width:0;transition:border-color .15s,transform .15s}.part:active{cursor:grabbing}.part.subject-match{transform:translateY(-2px);border-color:var(--subject-color)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--subject-color) 65%,transparent),0 7px 22px color-mix(in srgb,var(--subject-color) 28%,transparent);filter:saturate(1.3)}.part.subject-dim{opacity:.28;filter:grayscale(.55)}.part-subject{font-size:10px;color:var(--subject-color,var(--accent2));margin-bottom:3px;font-weight:700}.part.drop-before:before,.part.drop-after:after{content:"";position:absolute;left:5px;right:5px;height:3px;border-radius:5px;background:var(--accent2);box-shadow:0 0 10px var(--accent2);z-index:3}.part.drop-before:before{top:-6px}.part.drop-after:after{bottom:-6px}.part-topic{font-size:11px;font-weight:600;overflow-wrap:anywhere}.part-meta{font-size:10px;color:var(--muted);margin-top:4px}.part-actions{display:flex;gap:5px;margin-top:6px;justify-content:flex-end}.mini{border:0;background:transparent;color:var(--muted);font-size:10px;padding:2px 4px}.mini:hover{color:var(--text)}.add-part{width:100%;border:1px dashed #454d75;background:transparent;color:var(--muted);border-radius:9px;padding:7px 4px;font-size:10px;margin-top:8px}.add-part:hover{border-color:var(--accent);color:var(--accent)}
 .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px}.metric-label{font-size:10px;color:var(--muted)}.metric-value{font-size:19px;font-weight:700;margin-top:4px}.metric-unit{font-size:10px;color:var(--muted);font-weight:400}
 .bar-list{display:grid;gap:10px}.zero-subjects{font-size:10px;line-height:1.9;color:var(--muted);border-top:1px dashed var(--line);padding-top:7px;margin-top:2px}.bar-row{display:grid;grid-template-columns:82px 1fr 48px;gap:8px;align-items:center;font-size:11px}.bar-track{height:7px;background:var(--panel2);border-radius:20px;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));min-width:0}.bar-value{text-align:left;color:var(--muted);font-size:10px}
 .note-preview{width:100%;min-height:115px;resize:vertical;background:var(--panel2);border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px;font-size:12px;line-height:1.9;outline:none}.note-preview:focus,input:focus,select:focus,textarea:focus{border-color:var(--accent)}.note-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
@@ -247,6 +247,28 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
 .exrow{display:flex;gap:8px;margin:12px 0 4px}.exrow select,.exrow input{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:0 10px;font-size:14px;min-width:0}.exrow select{flex:1.2}.exrow input{flex:1}
 .exfoot{position:sticky;bottom:0;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 2px}.exfoot .btn{min-height:46px;padding:0 24px}
 #examModal .cd{aspect-ratio:auto;height:38px;border-radius:10px;font-size:12.5px}.cal-g.mini{gap:3px}.mc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;border-radius:8px;background:var(--panel2);color:var(--muted)}.mc.ex{color:#fff;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.22)}.exr .dot{width:10px;height:10px;border-radius:50%;flex:none}
+/* ذخیره‌ی شناور و قالب‌های هفتگی */
+.buffer-card{border:1px dashed var(--line);background:var(--panel2);border-radius:13px;padding:12px;margin:14px 0 2px}.buffer-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.buffer-title{font-size:13px;font-weight:700}.buffer-copy{font-size:11.5px;color:var(--muted);line-height:1.8;margin:6px 0 9px}.buffer-stats{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.buffer-track{height:8px;background:var(--panel);border-radius:20px;overflow:hidden;margin:9px 0 7px}.buffer-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}.buffer-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}.buffer-controls .chip{min-height:31px;padding:4px 11px;font-size:11px}.buffer-controls .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}.buffer-msg{font-size:11.5px;line-height:1.8;color:var(--muted)}.tpl-item{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:12px;margin:8px 0}.tpl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.tpl-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}.tpl-meta{font-size:11px;color:var(--muted);line-height:1.8;margin-top:3px}.tpl-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tpl-actions .btn{min-height:36px;padding:6px 11px;font-size:11.5px}.tpl-actions .btn.danger{color:var(--danger)}
+.backup-options{display:grid;gap:8px;margin:12px 0}.backup-option{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);cursor:pointer}.backup-option input{margin-top:4px;accent-color:var(--accent)}.backup-option b{display:block;font-size:12px}.backup-option small{display:block;color:var(--muted);font-size:10.5px;line-height:1.7;margin-top:2px}.backup-weeks{display:grid;gap:6px;max-height:250px;overflow:auto;margin:10px 0;padding:2px}.backup-week{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:11px}.backup-week input{accent-color:var(--accent)}.backup-preview{border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0;background:var(--panel2)}.backup-preview h4{margin:0 0 8px;font-size:12px}.backup-preview-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.backup-preview-day{min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 4px;background:var(--panel);font-size:9px}.backup-preview-day b{display:block;font-size:10px;margin-bottom:4px}.backup-preview-day span{display:block;color:var(--muted);overflow-wrap:anywhere;line-height:1.6}.backup-preview-foot{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.8}.backup-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.backup-actions .right{display:flex;gap:7px}.backup-count{font-size:11px;color:var(--muted);line-height:1.8}
+@media(max-width:650px){.backup-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.backup-preview-day{min-height:75px}}
+@media(max-width:650px){.buffer-card{padding:11px}.tpl-actions .btn{flex:1}}
+
+
+.cloud-modal{width:min(560px,100%);max-height:min(88vh,900px);overflow:auto}
+.cloud-section{padding-top:4px}.cloud-intro,.cloud-note{font-size:12px;line-height:1.95;color:var(--muted);margin:0 0 14px}
+.cloud-note{margin:12px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.cloud-auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.cloud-auth-actions>*{flex:1}
+.cloud-account-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin-bottom:10px}
+.cloud-account-row small{display:block;color:var(--muted);margin-top:4px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.cloud-dot{width:10px;height:10px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 5px rgba(43,182,115,.12)}
+.cloud-status{font-size:12px;color:var(--muted);line-height:1.9;padding:9px 11px;background:var(--panel2);border-radius:11px;margin:9px 0 12px}
+.cloud-conflicts-title{font-size:13px;font-weight:800;margin:16px 0 8px}.cloud-conflict{border:1px solid var(--line);border-radius:13px;padding:11px;margin:8px 0;background:var(--panel2)}
+.cloud-conflict p{font-size:11px;color:var(--muted);line-height:1.8;margin:5px 0 9px}.cloud-conflict-actions{display:flex;gap:7px}.cloud-conflict-actions>*{flex:1;min-height:38px;font-size:11px}
+.cloud-secret{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--panel2);border-radius:14px;padding:12px;margin-top:12px}
+.cloud-secret>p{font-size:11px;color:var(--muted);line-height:1.8;margin:6px 0 10px}.cloud-secret label{font-size:11px;color:var(--muted);display:block;margin:8px 0 4px}
+.cloud-secret-line{display:flex;gap:7px;align-items:center}.cloud-secret-line code{display:block;min-width:0;flex:1;overflow-wrap:anywhere;direction:ltr;text-align:left;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:10px;user-select:all}
+#cloudRecoveryFields{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:520px){.cloud-conflict-actions{flex-direction:column}.cloud-secret-line{align-items:stretch}.cloud-secret-line .btn{flex:none}}
 </style>
 </head>
 <body data-theme="school">
@@ -260,14 +282,13 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
   <button class="btn" id="studentBtn"><span class="ico">👤</span><span class="lbl">پروفایل</span></button>
   <button class="btn primary" id="openExport"><span class="ico">⬇</span><span class="lbl">خروجی</span></button>
   <button class="btn" id="openMore"><span class="ico">⋯</span><span class="lbl">بیشتر</span></button>
-  <input id="importFile" type="file" accept="application/json,.json" hidden><input id="importWeekFile" type="file" accept="application/json,.json" hidden>
+  <input id="backupFile" type="file" accept="application/json,.json" hidden>
  </div>
 </header>
 <section class="toolbar">
  <div class="week-nav"><button class="icon-btn" id="prevWeek" aria-label="هفته قبل" title="هفته قبل">›</button><strong id="weekLabel">در حال بارگذاری...</strong><button class="icon-btn" id="nextWeek" aria-label="هفته بعد" title="هفته بعد">‹</button></div>
  <div class="toolbar-actions">
-  <button class="btn primary" id="sugBtn"><span class="ico">✨</span>پیشنهاد</button><button class="btn" id="todayBtn"><span class="ico">⌂</span>این هفته</button>
-  <button class="btn" id="copyBtn"><span class="ico">⧉</span>کپی هفته قبل</button>
+  <button class="btn primary" id="sugBtn"><span class="ico">✨</span>پیشنهاد</button><button class="btn" id="templatesBtn"><span class="ico">▤</span>قالب‌ها</button><button class="btn" id="todayBtn"><span class="ico">⌂</span>این هفته</button>
   <button class="btn warn-outline" id="clearBtn"><span class="ico">🗑</span>شروع از صفر</button>
  </div>
 </section>
@@ -284,6 +305,7 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
     <div class="metric"><div class="metric-label">تعداد پارت</div><div class="metric-value" id="weekParts">۰</div></div>
     <div class="metric"><div class="metric-label">میانگین روزانه</div><div class="metric-value" id="dailyAvg">۰ <span class="metric-unit">دقیقه</span></div></div>
    </div>
+   <div id="bufferPanel"></div>
    <div style="height:16px"></div><div class="muted" style="margin-bottom:10px">زمان اختصاص‌یافته به هر روز</div><div class="bar-list" id="dayBars"></div>
    <div style="height:17px"></div><div class="muted" style="margin-bottom:10px">توزیع زمان بین درس‌ها</div><div class="bar-list" id="subjectBars"></div>
   </section><div class="bcol"><section class="panel" id="calPanel"><div class="panel-head"><h2>تقویم مطالعه</h2><span class="muted" id="streakTxt"></span></div><div class="cal" id="cal"></div><div class="muted" id="calCap">روی خانه‌ها بزن تا روز را ببینی</div></section><section class="panel" id="statsPanel"><div class="panel-head"><h2>آمار پارت و تست هر درس</h2></div><div id="subjectStats"></div></section></div><section class="panel" id="notePanel">
@@ -292,7 +314,7 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
    <div class="note-actions"><span class="muted" id="noteStatus">ذخیره خودکار</span><span class="muted">مخصوص همین هفته</span></div>
   </section></div>
 </div>
-<div class="footer-note">اطلاعات فقط روی همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر از «پشتیبان» و «بازیابی پشتیبان» استفاده کن.</div>
+<div class="footer-note">اطلاعات ابتدا روی همین دستگاه ذخیره می‌شود؛ با اتصال حساب ابری، نسخه‌ی دوم آن بین دستگاه‌ها همگام می‌شود. پشتیبان‌گیری مستقل همچنان در دسترس است.</div>
 </div>
 <div id="printReport" aria-hidden="true"></div>
 <div class="modal-backdrop" id="partModal">
@@ -327,12 +349,49 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
   <div class="theme-chips">
    <button class="chip" data-theme-set="school">مدرسه</button><button class="chip" data-theme-set="light">روشن</button><button class="chip" data-theme-set="dark">تیره</button><button class="chip" data-theme-set="space">فضایی</button><button class="chip" data-theme-set="glass">شیشه‌ای</button>
   </div>
+  <div class="sheet-sep">حساب و همگام‌سازی</div>
+  <button class="sheet-item" id="cloudOpenBtn"><span class="ico">☁</span><span><b>حساب ابری و همگام‌سازی</b><small id="cloudOpenStatus">فعال‌نشده</small></span></button>
   <div class="sheet-sep">نسخه‌ی پشتیبان</div><div id="autoList"></div>
-  <button class="sheet-item" id="exportBtn"><span class="ico">↓</span><span><b>ذخیره‌ی پشتیبان</b><small>همه‌ی هفته‌ها در یک فایل، برای انتقال به دستگاه دیگر</small></span></button>
-  <button class="sheet-item" id="importBtn"><span class="ico">↑</span><span><b>بازیابی پشتیبان</b><small>برگرداندن هفته‌ها از فایل پشتیبان</small></span></button>
-  <button class="sheet-item" id="importWeekBtn"><span class="ico">⇧</span><span><b>ورود به این هفته</b><small>فقط یک هفته از فایل پشتیبان به همین هفته بیاید</small></span></button>
+  <button class="sheet-item" id="exportBtn"><span class="ico">↓</span><span><b>ذخیره‌ی پشتیبان</b><small>انتخاب یک هفته، چند هفته یا پشتیبان کامل</small></span></button>
+  <button class="sheet-item" id="importBtn"><span class="ico">↑</span><span><b>بازیابی پشتیبان</b><small>پیش‌نمایش و انتخاب نحوه‌ی بازیابی</small></span></button>
  </div>
 </div>
+<div class="modal-backdrop" id="cloudModal"><div class="modal cloud-modal">
+ <div class="sheet-head"><h3>حساب ابری StudyFlow</h3><button class="icon-btn" id="cloudCloseBtn" aria-label="بستن">✕</button></div>
+ <div id="cloudLoggedOut" class="cloud-section">
+  <div class="cloud-intro">برنامه روی همین دستگاه بدون اینترنت هم کار می‌کند. با حساب ابری، نسخه‌ی دوم اطلاعاتت بین دستگاه‌ها همگام می‌شود.</div>
+  <div class="field"><label for="cloudEmail">ایمیل (شناسه‌ی حساب)</label><input id="cloudEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
+  <div id="cloudLoginFields">
+   <div class="field"><label for="cloudAccountKey">کلید ورود حساب</label><input id="cloudAccountKey" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="کلید ۶۴ کاراکتری حساب"></div>
+   <button class="btn primary" id="cloudLoginBtn" style="width:100%;min-height:46px">ورود و همگام‌سازی</button>
+  </div>
+  <div class="cloud-auth-actions"><button class="btn" id="cloudRegisterBtn">ساخت حساب و انتقال اطلاعات</button><button class="chip" id="cloudShowRecovery">بازیابی کلید حساب</button></div>
+  <div id="cloudRecoveryFields" hidden>
+   <div class="field"><label for="cloudRecoveryCode">کد بازیابی ۶۴ کاراکتری</label><input id="cloudRecoveryCode" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="کد بازیابی"></div>
+   <button class="btn primary" id="cloudRecoverBtn" style="width:100%;min-height:44px">بازیابی حساب و ساخت کلید جدید</button>
+   <button class="btn" id="cloudBackToLogin" style="width:100%;margin-top:7px">بازگشت به ورود</button>
+  </div>
+  <p class="cloud-note">ایمیل در این نسخه فقط شناسه‌ی حساب است و هنوز تأیید ایمیل یا ارسال ایمیل بازیابی نداریم. کلید ورود و کد بازیابی را در جای امن نگه دار؛ بدون کد بازیابی، در صورت گم‌شدن کلید امکان بازیابی حساب وجود ندارد.</p>
+ </div>
+ <div id="cloudLoggedIn" class="cloud-section" hidden>
+  <div class="cloud-account-row"><div><b>حساب متصل</b><small id="cloudUserLabel"></small></div><span class="cloud-dot"></span></div>
+  <div class="cloud-status" id="cloudSyncStatus">حساب متصل است.</div>
+  <button class="btn primary" id="cloudSyncNow" style="width:100%;min-height:46px">همگام‌سازی همین حالا</button>
+  <div id="cloudConflictList"></div>
+  <div id="cloudOneTimePanel" class="cloud-secret" hidden>
+   <b>کلیدهای حساب؛ فقط همین بار نمایش داده می‌شوند</b>
+   <p>کلید ورود را برای ورود در دستگاه‌های دیگر و کد بازیابی را برای ساخت کلید تازه نگه دار.</p>
+   <label>کلید ورود</label><div class="cloud-secret-line"><code id="cloudOneTimeKey"></code><button class="btn" id="cloudCopyAccountKey">کپی</button></div>
+   <label>کد بازیابی</label><div class="cloud-secret-line"><code id="cloudOneTimeRecovery"></code><button class="btn" id="cloudCopyRecovery">کپی</button></div>
+   <button class="btn primary" id="cloudSecretsSaved" style="width:100%;margin-top:10px">هر دو کلید را در جای امن ذخیره کردم</button>
+  </div>
+  <button class="btn danger" id="cloudLogoutBtn" style="width:100%;margin-top:12px">خروج از حساب ابری</button>
+ </div>
+</div></div>
+<div class="modal-backdrop" id="backupModal"><div class="modal" style="width:min(720px,100%)">
+ <div class="sheet-head"><h3 id="backupTitle">مدیریت پشتیبان</h3><button class="icon-btn" id="backupClose" aria-label="بستن">✕</button></div>
+ <div id="backupStep"></div>
+</div></div>
 <div class="modal-backdrop" id="studentModal"><div class="modal">
 <div id="pfView"><div class="pf-corner"><button class="btn pf-edit" id="pfGoalBtn">🎯 هدف هفتگی</button><button class="btn pf-edit" id="pfEditBtn">✎ ویرایش</button></div><div class="pf-card"><div class="pf-badge" id="pfBadge"></div><h2 id="pfName"></h2><div class="pf-sub" id="pfSub"></div><div class="pf-stats" id="pfStats"></div></div><div class="modal-actions"><span></span><div class="right"><button class="btn" id="pfClose">بستن</button></div></div></div>
 <div id="pfEdit" style="display:none"><h3>ویرایش پروفایل</h3>
@@ -345,13 +404,14 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
 <div class="modal-backdrop" id="examModal"><div class="modal"><div class="sheet-head"><h3>🗓 ثبت آزمون</h3><button class="icon-btn" data-close aria-label="بستن">✕</button></div><div id="exCal"></div><div class="exrow"><select id="exSub"></select><input id="exTitle" maxlength="30" placeholder="عنوان (اختیاری)"></div><div class="exfoot"><span id="exPick" class="muted">روز آزمون را انتخاب کن</span><button class="btn primary" id="exAdd">افزودن</button></div></div></div>
 <div class="modal-backdrop" id="exListModal"><div class="modal"><div class="sheet-head"><h3>☰ لیست آزمون‌ها</h3><button class="icon-btn" data-close aria-label="بستن">✕</button></div><div id="exMini"></div><div id="exList2" style="margin-top:12px"></div><button class="btn primary" id="exGoAdd" style="width:100%;min-height:46px;margin-top:8px">＋ ثبت آزمون جدید</button></div></div>
 <div class="modal-backdrop" id="goalModal"><div class="modal"><h3>🎯 هدف هفتگی</h3><p class="muted" style="margin:-6px 0 14px">هر روز چقدر می‌خواهی درس بخوانی؟ روزهای غیرتعطیل و تعطیل را جدا تنظیم کن.</p><div id="gmBox"></div><div class="modal-actions"><span></span><div class="right"><button class="btn" id="gmCancel">انصراف</button><button class="btn primary" id="gmSave">ذخیره</button></div></div></div></div>
+<div class="modal-backdrop" id="templatesModal"><div class="modal"><div class="sheet-head"><h3>قالب‌های زنده</h3><button class="icon-btn" data-close aria-label="بستن">✕</button></div><p class="muted" style="line-height:1.9;margin:-4px 0 14px">ساختار پارت‌ها و روزهای استراحت هفته را ذخیره کن و در هفته‌های بعد دوباره استفاده کن. تاریخ‌ها با هفته‌ی مقصد هماهنگ می‌شوند؛ یادداشت‌ها و آزمون‌ها منتقل نمی‌شوند.</p><div class="field"><label for="templateName">نام قالب جدید</label><input id="templateName" maxlength="40" placeholder="مثلاً هفته‌ی عادی مدرسه"></div><button class="btn primary" id="saveTemplateBtn" style="width:100%;min-height:46px">＋ ذخیره‌ی برنامه‌ی فعلی به‌عنوان قالب</button><div class="sheet-sep">قالب‌های ذخیره‌شده</div><div id="templateList"></div></div></div>
 <div class="modal-backdrop" id="dlg" style="z-index:50"><div class="modal" style="width:min(400px,100%)"><h3 id="dlgT"></h3><p id="dlgM" style="margin:0 0 16px;line-height:2;font-size:14px"></p><div id="dlgL"></div><div class="modal-actions"><span></span><div class="right"><button class="btn" id="dlgNo">انصراف</button><button class="btn primary" id="dlgYes">تأیید</button></div></div></div></div>
 <div id="loginOverlay"><div class="lg-card"><div id="lgMascot"></div><h1>برنامه‌ریز مطالعه</h1><p class="sub">برای شروع، خودت را معرفی کن</p>
 <div class="field"><label for="lgName">نام و نام خانوادگی</label><input id="lgName" maxlength="60" autocomplete="name" placeholder="مثلاً سارا محمدی"></div>
 <div class="field"><label>رشته</label><div class="seg" id="lgTrack"><button type="button" class="chip" data-v="math"><b>∑</b>ریاضی‌فیزیک</button><button type="button" class="chip" data-v="exp"><b>⚗</b>علوم تجربی</button><button type="button" class="chip" data-v="hum"><b>✎</b>علوم انسانی</button></div></div>
 <div class="field"><label>پایه</label><div class="seg" id="lgGrade"><button type="button" class="chip" data-v="10">دهم</button><button type="button" class="chip" data-v="11">یازدهم</button><button type="button" class="chip" data-v="12">دوازدهم</button></div></div>
 <button class="btn primary" id="lgGo" disabled style="width:100%;min-height:52px;margin-top:6px;font-size:15px">ادامه</button>
-<p class="lgnote">حساب یا رمزی لازم نیست؛ اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p></div></div>
+<p class="lgnote">این پروفایل برای تنظیم درس‌ها روی همین دستگاه است. برای همگام‌سازی بین دستگاه‌ها، از بخش «بیشتر» حساب ابری بساز.</p></div></div>
 <script>
 const SUBJECTS=['فارسی','عربی','دینی','زبان خارجه','فیزیک','حسابان','شیمی','هندسه','زمین‌شناسی','انسان و محیط زیست','آمار و احتمال','آزمون هفتگی','تاریخ معاصر'];
 const DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
@@ -365,8 +425,8 @@ let reportDirectoryHandle=null;
 const cloneData=o=>JSON.parse(JSON.stringify(o));
 function snapshot(){return JSON.stringify({parts:weekData.parts||DAYS.map(()=>[]),note:weekData.note||''})}
 function updateHistoryButtons(){if($('undoBtn')){$('undoBtn').disabled=!undoStack.length;$('redoBtn').disabled=!redoStack.length}}
-function saveWeek(){weekData.key=getWeekKey(weekStart);weekData.updatedAt=Date.now();const now=snapshot();if(lastSnapshot&&now!==lastSnapshot){undoStack.push(lastSnapshot);if(undoStack.length>100)undoStack.shift();redoStack=[];}lastSnapshot=now;let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(weekData);tx.oncomplete=()=>{};renderAnalysis();updateHistoryButtons()}
-function applyHistory(target,other){if(!target.length)return;other.push(snapshot());const state=JSON.parse(target.pop());weekData.parts=state.parts;weekData.note=state.note||'';weekData.rest=state.rest||[];weekData.restParts=state.rp||{};lastSnapshot=snapshot();weekData.key=getWeekKey(weekStart);weekData.updatedAt=Date.now();let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(weekData);render();updateHistoryButtons()}
+function saveWeek(){weekData.key=getWeekKey(weekStart);weekData.updatedAt=Date.now();const now=snapshot();if(lastSnapshot&&now!==lastSnapshot){undoStack.push(lastSnapshot);if(undoStack.length>100)undoStack.shift();redoStack=[];}lastSnapshot=now;const savedCopy=cloneData(weekData);let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(savedCopy);tx.oncomplete=()=>{if(typeof cloudQueueWeek==='function')cloudQueueWeek(savedCopy)};renderAnalysis();updateHistoryButtons()}
+function applyHistory(target,other){if(!target.length)return;other.push(snapshot());const state=JSON.parse(target.pop());weekData.parts=state.parts;weekData.note=state.note||'';weekData.rest=state.rest||[];weekData.restParts=state.rp||{};lastSnapshot=snapshot();weekData.key=getWeekKey(weekStart);weekData.updatedAt=Date.now();const savedCopy=cloneData(weekData);let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(savedCopy);tx.oncomplete=()=>{if(typeof cloudQueueWeek==='function')cloudQueueWeek(savedCopy)};render();updateHistoryButtons()}
 function undo(){applyHistory(undoStack,redoStack)}function redo(){applyHistory(redoStack,undoStack)}
 const themes=['school','light','dark','space','glass'];
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'key'});req.onsuccess=()=>{db=req.result;resolve()};req.onerror=()=>reject(req.error)})}
@@ -390,7 +450,7 @@ function movePart(fromDay,fromIndex,toDay,toIndex){
  saveWeek();render();
 }
 function render(){let dates=weekDates();$('weekLabel').textContent=`${fmtDate(dates[0],{month:true})} تا ${fmtDate(dates[6],{month:true,year:true})}`;$('weekGrid').innerHTML='';
- DAYS.forEach((day,i)=>{let parts=weekData.parts[i]||[];let total=parts.reduce((s,p)=>s+(+p.duration||0),0);let el=document.createElement('section');el.className='day';el.dataset.day=i;el.innerHTML=`<div class="day-top"><div><div class="day-name">${day}</div><div class="day-date">${fmtDate(dates[i])}</div></div><div class="day-total">${total?minsText(total):'—'}</div></div><div class="parts">${parts.map((p,j)=>`<div class="part" tabindex="0" role="button" draggable="true" style="--subject-color:${SUBJECT_COLOR_MAP[p.subject]||'#9b83ff'}" data-subject="${esc(p.subject)}" data-index="${j}" data-day="${i}"><div class="part-subject">${esc(p.subject)}</div><div class="part-topic">${esc(p.topic)}</div><div class="part-meta">${minsText(p.duration)} · ${faDigits(Number(p.tests)||0)} تست</div>${p.details?`<div class="part-meta">${esc(p.details)}</div>`:''}<div class="part-actions"><button class="mini" data-edit="${i},${j}">ویرایش</button><button class="mini" data-del="${i},${j}">حذف</button></div></div>`).join('')||'<div class="empty">هنوز پارت اضافه نشده</div>'}</div><button class="add-part" data-add="${i}">＋ افزودن پارت</button>`;$('weekGrid').appendChild(el)});
+ const examDates=new Set((()=>{try{return JSON.parse(localStorage.getItem('sp-exams')||'[]').map(e=>e&&e.d).filter(Boolean)}catch(e){return[]}})());DAYS.forEach((day,i)=>{let parts=weekData.parts[i]||[];let total=parts.reduce((s,p)=>s+(+p.duration||0),0);let el=document.createElement('section');el.className='day'+(examDates.has(getWeekKey(dates[i]))?' exam-day':'');el.dataset.day=i;el.innerHTML=`<div class="day-top"><div><div class="day-name">${day}</div><div class="day-date">${fmtDate(dates[i])}</div></div><div class="day-total">${total?minsText(total):'—'}</div></div><div class="parts">${parts.map((p,j)=>`<div class="part" tabindex="0" role="button" draggable="true" style="--subject-color:${SUBJECT_COLOR_MAP[p.subject]||'#9b83ff'}" data-subject="${esc(p.subject)}" data-index="${j}" data-day="${i}"><div class="part-subject">${esc(p.subject)}</div><div class="part-topic">${esc(p.topic)}</div><div class="part-meta">${minsText(p.duration)} · ${faDigits(Number(p.tests)||0)} تست</div>${p.details?`<div class="part-meta">${esc(p.details)}</div>`:''}<div class="part-actions"><button class="mini" data-edit="${i},${j}">ویرایش</button><button class="mini" data-del="${i},${j}">حذف</button></div></div>`).join('')||'<div class="empty">هنوز پارت اضافه نشده</div>'}</div><button class="add-part" data-add="${i}">＋ افزودن پارت</button>`;$('weekGrid').appendChild(el)});
  $('weekGrid').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openPart(+b.dataset.add));
  $('weekGrid').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let [d,j]=b.dataset.edit.split(',').map(Number);openPart(d,j)});
  $('weekGrid').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{let [d,j]=b.dataset.del.split(',').map(Number);if(await xConfirm('این پارت حذف شود؟','حذف',true)){weekData.parts[d].splice(j,1);saveWeek();render()}});
@@ -442,7 +502,7 @@ function render(){let dates=weekDates();$('weekLabel').textContent=`${fmtDate(da
 function renderAnalysis(){let all=weekData.parts.flat(),total=all.reduce((s,p)=>s+(+p.duration||0),0);$('weekHours').textContent=minsText(total);$('weekParts').textContent=all.length.toLocaleString('fa-IR');$('dailyAvg').textContent=minsText(Math.round(total/7));
  let dayTotals=DAYS.map((_,i)=>(weekData.parts[i]||[]).reduce((s,p)=>s+(+p.duration||0),0));$('dayBars').innerHTML=dayTotals.map((v,i)=>`<div class="bar-row"><span>${DAYS[i]}</span><div class="bar-track"><div class="bar-fill" style="width:${total?100*v/Math.max(...dayTotals,1):0}%"></div></div><span class="bar-value">${v?minsText(v):'۰'}</span></div>`).join('');
  let subjects=Object.fromEntries(SUBJECTS.map(s=>[s,0]));all.forEach(p=>subjects[p.subject]=(subjects[p.subject]||0)+(+p.duration||0));let entries=Object.entries(subjects).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]),zeros=Object.entries(subjects).filter(([,v])=>v===0).map(([s])=>s);$('subjectBars').innerHTML=(entries.map(([s,v])=>`<div class="bar-row"><span>${esc(s)}</span><div class="bar-track"><div class="bar-fill" style="width:${total?100*v/total:0}%"></div></div><span class="bar-value">${minsText(v)}</span></div>`).join('')||'<div class="empty">هنوز زمانی ثبت نشده</div>')+(zeros.length?`<div class="zero-subjects">بدون برنامه: ${zeros.map(esc).join('، ')}</div>`:'');
- let stats=Object.fromEntries(SUBJECTS.map(s=>[s,{parts:0,tests:0}]));all.forEach(p=>{if(!stats[p.subject])stats[p.subject]={parts:0,tests:0};stats[p.subject].parts++;stats[p.subject].tests+=Number(p.tests)||0});let rows=Object.entries(stats).filter(([,v])=>v.parts||v.tests).sort((a,b)=>b[1].parts-a[1].parts||b[1].tests-a[1].tests);$('subjectStats').innerHTML=rows.length?`<table class="subject-stats"><thead><tr><th>درس</th><th>تعداد پارت</th><th>تعداد تست</th></tr></thead><tbody>${rows.map(([s,v])=>`<tr><td>${esc(s)}</td><td>${v.parts.toLocaleString('fa-IR')}</td><td>${v.tests.toLocaleString('fa-IR')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">هنوز پارت یا تستی ثبت نشده</div>'}
+ let stats=Object.fromEntries(SUBJECTS.map(s=>[s,{parts:0,tests:0}]));all.forEach(p=>{if(!stats[p.subject])stats[p.subject]={parts:0,tests:0};stats[p.subject].parts++;stats[p.subject].tests+=Number(p.tests)||0});let rows=Object.entries(stats).filter(([,v])=>v.parts||v.tests).sort((a,b)=>b[1].parts-a[1].parts||b[1].tests-a[1].tests);$('subjectStats').innerHTML=rows.length?`<table class="subject-stats"><thead><tr><th>درس</th><th>تعداد پارت</th><th>تعداد تست</th></tr></thead><tbody>${rows.map(([s,v])=>`<tr><td>${esc(s)}</td><td>${v.parts.toLocaleString('fa-IR')}</td><td>${v.tests.toLocaleString('fa-IR')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">هنوز پارت یا تستی ثبت نشده</div>';renderBufferPanel()}
 function openPart(day,index=null){editing={day,index};let p=index===null?{}:weekData.parts[day][index];$('modalTitle').textContent=index===null?'افزودن پارت مطالعاتی':'ویرایش پارت';$('subject').value=p.subject||SUBJECTS[0];$('topic').value=p.topic||'';$('duration').value=p.duration||'';$('tests').value=(Number(p.tests)||0)>0?Number(p.tests):'';$('details').value=p.details||'';$('targetDay').value=String(day);$('deletePart').style.visibility=index===null?'hidden':'visible';$('partModal').classList.add('show')}
 function closePart(){$('partModal').classList.remove('show');editing=null}
 $('savePart').onclick=()=>{let subject=$('subject').value,topic=$('topic').value.trim(),duration=Number($('duration').value),testsRaw=$('tests').value.trim(),tests=testsRaw===''?0:Number(testsRaw),details=$('details').value.trim(),day=Number($('targetDay').value);if(!topic){xAlert('لطفاً مبحث را وارد کن.');return}if(!Number.isFinite(duration)||duration<1||duration>1440){xAlert('مدت باید بین ۱ تا ۱۴۴۰ دقیقه باشد.');return}if(!Number.isInteger(tests)||tests<0||tests>10000){xAlert('تعداد تست باید یک عدد صحیح بین صفر تا ۱۰۰۰۰ باشد.');return}let item={subject,topic,duration,tests,details};if(editing.index===null)weekData.parts[day].push(item);else if(editing.day===day){weekData.parts[day][editing.index]=item}else{weekData.parts[editing.day].splice(editing.index,1);weekData.parts[day].push(item)}closePart();saveWeek();render()};
@@ -451,16 +511,33 @@ $('cancelModal').onclick=closePart;$('partModal').onclick=e=>{if(e.target===$('p
 $('targetDay').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('');$('subject').innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join('');
 $('prevWeek').onclick=async()=>{weekStart=shiftDate(weekStart,-7);await refreshWeek()};$('nextWeek').onclick=async()=>{weekStart=shiftDate(weekStart,7);await refreshWeek()};$('todayBtn').onclick=async()=>{weekStart=startOfSaturday(new Date());await refreshWeek()};
 $('clearBtn').onclick=async()=>{if(await xConfirm('برنامه این هفته از صفر شروع شود؟ پارت‌های فعلی این هفته حذف می‌شوند.','حذف همه',true)){weekData=blankWeek();saveWeek();render()}};
-$('copyBtn').onclick=async()=>{let prev=shiftDate(weekStart,-7),source=await loadWeek(getWeekKey(prev));if(!source||!source.parts.some(a=>a.length)){xAlert('برای هفته قبل برنامه‌ای پیدا نشد.');return}if(!await xConfirm('برنامه هفته قبل روی هفته فعلی کپی شود؟ اطلاعات فعلی این هفته جایگزین می‌شود.'))return;weekData={key:getWeekKey(weekStart),parts:source.parts.map(day=>day.map(p=>({...p}))),note:source.note||''};saveWeek();render()};
 $('note').addEventListener('input',()=>{weekData.note=$('note').value;$('noteStatus').textContent='در حال ذخیره...';clearTimeout(noteSaveTimer);noteSaveTimer=setTimeout(()=>{saveWeek();$('noteStatus').textContent='ذخیره شد'},500)});
 $('expandNote').onclick=()=>{$('bigNote').value=weekData.note||'';$('noteModal').classList.add('show')};$('closeNote').onclick=()=>$('noteModal').classList.remove('show');$('saveNote').onclick=()=>{weekData.note=$('bigNote').value;$('note').value=weekData.note;saveWeek();$('noteModal').classList.remove('show')};
 function setTheme(t){if(!themes.includes(t))return;themeIndex=themes.indexOf(t);document.body.dataset.theme=t;localStorage.setItem('sp-theme',t);syncThemeChips()}
 function syncThemeChips(){document.querySelectorAll('[data-theme-set]').forEach(b=>b.classList.toggle('on',b.dataset.themeSet===document.body.dataset.theme))}
 
 
-$('exportBtn').onclick=async()=>{let req=db.transaction(STORE).objectStore(STORE).getAll();req.onsuccess=()=>{let blob=new Blob([JSON.stringify({app:'StudyPlanner',version:1,profile:xProf(),weeks:req.result},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study-planner-backup.json';a.click();URL.revokeObjectURL(a.href)}};
-$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.weeks))throw Error();{const er=xCheckBackup(data);if(er){e.target.value='';xAlert(er);return}}if(!await xConfirm('اطلاعات فایل به برنامه اضافه شود؟ هفته‌های هم‌نام جایگزین می‌شوند.'))return;let tx=db.transaction(STORE,'readwrite');data.weeks.forEach(w=>{if(w.key&&Array.isArray(w.parts))tx.objectStore(STORE).put(w)});tx.oncomplete=()=>{toast('بازیابی انجام شد ✓');refreshWeek()}}catch{xAlert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
-$('importWeekBtn').onclick=()=>$('importWeekFile').click();$('importWeekFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());let weeks=Array.isArray(data.weeks)?data.weeks:(data.parts? [data]:[]);weeks=weeks.filter(w=>Array.isArray(w.parts));if(!weeks.length)throw Error('no week');{const er=xCheckBackup(data);if(er){e.target.value='';xAlert(er);return}}let chosen=weeks[0];if(weeks.length>1){const n=await xPick('کدام هفته وارد شود؟',weeks.map(w=>w.key||'هفته بدون تاریخ'));if(n<0)return;chosen=weeks[n]}if(!await xConfirm('برنامه انتخاب‌شده جایگزین برنامه همین هفته شود؟'))return;const normalized=DAYS.map((_,i)=>(chosen.parts[i]||[]).map(p=>({subject:p.subject||SUBJECTS[0],topic:String(p.topic||''),duration:Number(p.duration)||0,tests:Number.isInteger(Number(p.tests))&&Number(p.tests)>=0?Number(p.tests):0,details:String(p.details||'')})));weekData={key:getWeekKey(weekStart),parts:normalized,note:chosen.note||''};saveWeek();render();toast('برنامه به همین هفته وارد شد ✓')}catch{xAlert('فایل معتبر نیست. برای این قابلیت فایل پشتیبان JSON برنامه را انتخاب کن.')}e.target.value=''};
+let backupPayload=null,backupMode='export',backupSourceWeeks=[],backupSelected=new Set(),backupSelectedWeeks=[];
+function backupWeekLabel(w){if(!w||!w.key)return'هفته بدون تاریخ';const a=w.key.split('-').map(Number);if(a.length!==3||!a.every(Number.isFinite))return w.key;return fmtDate(new Date(a[0],a[1]-1,a[2]),{month:true,year:true})}
+function backupDateKeys(w){if(!w||!w.key)return[];const a=w.key.split('-').map(Number);if(a.length!==3||!a.every(Number.isFinite))return[];const start=new Date(a[0],a[1]-1,a[2]);return Array.from({length:7},(_,i)=>getWeekKey(shiftDate(start,i)))}
+function backupWeekExams(w){try{const keys=backupDateKeys(w);return JSON.parse(localStorage.getItem('sp-exams')||'[]').filter(ex=>ex&&keys.includes(ex.d)).map(ex=>({...ex}))}catch(e){return[]}}
+function backupReplaceExams(replacements,remapToCurrent=false){let all=[];try{all=JSON.parse(localStorage.getItem('sp-exams')||'[]')}catch(e){}const targetKeys=remapToCurrent?[...Array(7)].map((_,i)=>getWeekKey(shiftDate(weekStart,i))):replacements.flatMap(w=>backupDateKeys(w));all=all.filter(ex=>!targetKeys.includes(ex.d));replacements.forEach(w=>{const srcKeys=backupDateKeys(w),destKeys=remapToCurrent?targetKeys:srcKeys;(w.exams||[]).forEach(ex=>{const idx=srcKeys.indexOf(ex.d);if(idx>=0&&destKeys[idx])all.push({...ex,d:destKeys[idx]})})});localStorage.setItem('sp-exams',JSON.stringify(all))}
+function backupWeekList(weeks,selected){return `<div class="backup-weeks">${weeks.map((w,i)=>`<label class="backup-week"><input type="checkbox" data-bweek="${i}" ${selected.has(i)?'checked':''}><span><b>${esc(backupWeekLabel(w))}</b><span class="muted"> · ${faDigits((w.parts||[]).flat().length)} پارت</span></span></label>`).join('')}</div>`}
+function backupPreview(w){const parts=w.parts||[];const total=parts.flat().reduce((a,p)=>a+(Number(p.duration)||0),0);return `<div class="backup-preview"><h4>پیش‌نمایش برنامه · ${esc(backupWeekLabel(w))}</h4><div class="backup-preview-grid">${DAYS.map((d,i)=>`<div class="backup-preview-day"><b>${d}</b>${(parts[i]||[]).slice(0,4).map(p=>`<span>${esc(p.subject||'درس')} · ${esc(p.topic||'بدون مبحث')} · ${minsText(Number(p.duration)||0)}</span>`).join('')||'<span>بدون پارت</span>'}${(parts[i]||[]).length>4?`<span>+ ${faDigits(parts[i].length-4)} پارت دیگر</span>`:''}${(w.exams||[]).some(ex=>ex.d===backupDateKeys(w)[i])?'<span style="color:#dc3545;font-weight:700">روز آزمون</span>':''}</div>`).join('')}</div><div class="backup-preview-foot">${faDigits(parts.flat().length)} پارت · مجموع ${minsText(total)}${w.note?` · یادداشت هفتگی دارد`:''}</div></div>`}
+function backupShowExport(){backupMode='export';$('backupTitle').textContent='ساخت فایل پشتیبان';$('backupStep').innerHTML=`<p class="muted">نوع پشتیبان را انتخاب کن. در حالت چند هفته می‌توانی هفته‌های دلخواهت را تیک بزنی.</p><div class="backup-options"><label class="backup-option"><input type="radio" name="backupKind" value="one" checked><span><b>یک هفته</b><small>فقط یک هفته‌ی انتخابی در فایل ذخیره می‌شود.</small></span></label><label class="backup-option"><input type="radio" name="backupKind" value="many"><span><b>چند هفته</b><small>هر تعداد هفته که انتخاب کنی در فایل قرار می‌گیرد.</small></span></label><label class="backup-option"><input type="radio" name="backupKind" value="full"><span><b>پشتیبان کامل</b><small>تمام هفته‌ها، قالب‌ها، پروفایل و تنظیمات برنامه ذخیره می‌شود.</small></span></label></div><div id="backupExportWeeks"></div><div class="backup-actions"><button class="btn" id="backupCancel">انصراف</button><div class="right"><button class="btn primary" id="backupDoExport">ساخت پشتیبان</button></div></div>`;xAll().then(weeks=>{backupSourceWeeks=weeks.sort((a,b)=>a.key.localeCompare(b.key));backupSelected=new Set(backupSourceWeeks.map((w,i)=>w.key===getWeekKey(weekStart)?i:-1).filter(i=>i>=0));backupRenderExportWeeks()});$('backupModal').classList.add('show')}
+function backupRenderExportWeeks(){const box=$('backupExportWeeks');if(!box)return;const kind=document.querySelector('input[name="backupKind"]:checked')?.value||'one';if(kind==='full'){box.innerHTML=`<p class="backup-count">تمام ${faDigits(backupSourceWeeks.length)} هفته‌ی ذخیره‌شده به‌همراه قالب‌ها و تنظیمات وارد فایل می‌شوند.</p>`;return}box.innerHTML=`<div class="field"><label>${kind==='one'?'هفته‌ی موردنظر را انتخاب کن':'هفته‌هایی را که می‌خواهی در فایل باشند انتخاب کن'}</label></div>${backupWeekList(backupSourceWeeks,backupSelected)}<p class="backup-count">${kind==='one'?'دقیقاً یک هفته را انتخاب کن.':`تعداد انتخاب‌شده: ${faDigits(backupSelected.size)} هفته`}</p>`}
+document.addEventListener('change',e=>{if(e.target.name==='backupKind'){backupRenderExportWeeks()}if(e.target.matches('[data-bweek]')&&backupMode==='export') {const i=+e.target.dataset.bweek;if(e.target.checked)backupSelected.add(i);else backupSelected.delete(i);backupRenderExportWeeks()}});
+function backupDownload(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});downloadBlob(blob,name)}
+$('exportBtn').onclick=()=>{$('moreSheet').classList.remove('show');backupShowExport()};
+$('backupStep').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='backupCancel'||b.id==='backupClose'){$('backupModal').classList.remove('show');return}if(b.id==='backupDoExport'){const kind=document.querySelector('input[name="backupKind"]:checked')?.value||'one';let data;if(kind==='full'){const all=await xAll();const local={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sp-')&&k!=='sp-bk')local[k]=localStorage.getItem(k)}data={app:'StudyPlanner',version:2,kind:'full',profile:xProf(),weeks:all,templates:xTemplates(),settings:{bufferPercent:xBufferPercent()},localData:local}}else{const picks=[...backupSelected].sort((a,b)=>a-b).map(i=>backupSourceWeeks[i]).filter(Boolean);if(kind==='one'&&picks.length!==1){xAlert('برای پشتیبان یک‌هفته‌ای دقیقاً یک هفته را انتخاب کن.');return}if(kind==='many'&&!picks.length){xAlert('حداقل یک هفته را انتخاب کن.');return}data={app:'StudyPlanner',version:2,kind:kind==='one'?'week':'weeks',profile:xProf(),weeks:picks.map(w=>({...w,exams:backupWeekExams(w)}))}}backupDownload(data,kind==='full'?'studyflow-full-backup.json':kind==='one'?'studyflow-week-backup.json':'studyflow-weeks-backup.json');$('backupModal').classList.remove('show')}});
+$('importBtn').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const weeks=Array.isArray(data.weeks)?data.weeks:(Array.isArray(data.parts)?[data]:[]);if(!weeks.length||weeks.some(w=>!w||!w.key||!Array.isArray(w.parts)))throw Error('invalid');const er=xCheckBackup(data);if(er){xAlert(er);return}backupPayload=data;backupSourceWeeks=weeks.slice().sort((a,b)=>a.key.localeCompare(b.key));backupSelected=new Set(backupSourceWeeks.map((w,i)=>w.key===getWeekKey(weekStart)?i:-1).filter(i=>i>=0));backupMode='import';$('moreSheet').classList.remove('show');backupShowImport();}catch(err){xAlert('فایل پشتیبان معتبر نیست یا ساختار هفته‌های آن قابل شناسایی نیست.')}e.target.value=''};
+function backupShowImport(){backupMode='import';const d=backupPayload,full=d.kind==='full'||(Array.isArray(d.templates)||d.localData);$('backupTitle').textContent='بازیابی پشتیبان';$('backupStep').innerHTML=`<p class="muted">ابتدا نحوه‌ی بازیابی را مشخص کن. قبل از اعمال تغییرات، پیش‌نمایش برنامه را می‌بینی.</p><div class="backup-options"><label class="backup-option"><input type="radio" name="restoreKind" value="current" checked><span><b>به‌روزرسانی هفته‌ی فعلی</b><small>یک هفته از فایل را انتخاب می‌کنی و محتوایش جایگزین هفته‌ی باز فعلی می‌شود.</small></span></label><label class="backup-option"><input type="radio" name="restoreKind" value="selected"><span><b>بازیابی چند هفته‌ی انتخابی</b><small>هفته‌های تیک‌خورده با همان تاریخ در برنامه جایگزین می‌شوند.</small></span></label><label class="backup-option"><input type="radio" name="restoreKind" value="full" ${full?'':'disabled'}><span><b>بازیابی کامل</b><small>${full?'تمام هفته‌ها، قالب‌ها، پروفایل و تنظیمات موجود در فایل بازیابی می‌شوند.':'این فایل اطلاعات لازم برای بازیابی کامل را ندارد.'}</small></span></label></div><div id="restoreWeekChoices"></div><div id="restorePreview"></div><div class="backup-actions"><button class="btn" id="backupCancel">انصراف</button><div class="right"><button class="btn primary" id="backupPreviewBtn">پیش‌نمایش برنامه</button></div></div>`;backupRenderRestoreChoices();$('backupModal').classList.add('show')}
+function backupRenderRestoreChoices(){const kind=document.querySelector('input[name="restoreKind"]:checked')?.value||'current',box=$('restoreWeekChoices');if(kind==='full'){box.innerHTML=`<p class="backup-count">${faDigits(backupSourceWeeks.length)} هفته در این فایل وجود دارد. پیش‌نمایش کامل شامل همه‌ی هفته‌ها و تنظیمات خواهد بود.</p>`;return}if(kind==='current'){box.innerHTML=`<div class="field"><label>کدام هفته از فایل روی هفته‌ی فعلی قرار بگیرد؟</label><select id="restoreCurrentSource">${backupSourceWeeks.map((w,i)=>`<option value="${i}" ${backupSelected.has(i)?'selected':''}>${esc(backupWeekLabel(w))}</option>`).join('')}</select></div>`;return}box.innerHTML=`<div class="field"><label>هفته‌هایی که می‌خواهی بازیابی شوند را انتخاب کن</label></div>${backupWeekList(backupSourceWeeks,backupSelected)}<p class="backup-count">${faDigits(backupSelected.size)} هفته انتخاب شده</p>`}
+document.addEventListener('change',e=>{if(e.target.name==='restoreKind'){backupRenderRestoreChoices();$('restorePreview').innerHTML=''}if(e.target.matches('[data-bweek]')&&backupMode==='import'&&$('restoreWeekChoices')){const i=+e.target.dataset.bweek;if(e.target.checked)backupSelected.add(i);else backupSelected.delete(i);const count=$('restoreWeekChoices').querySelector('.backup-count');if(count)count.textContent=`${faDigits(backupSelected.size)} هفته انتخاب شده`;$('restorePreview').innerHTML=''}if(e.target.id==='restoreCurrentSource')$('restorePreview').innerHTML=''});
+$('backupStep').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='backupPreviewBtn'){const kind=document.querySelector('input[name="restoreKind"]:checked')?.value||'current';let picks=[];if(kind==='current'){const i=Number($('restoreCurrentSource')?.value);if(!Number.isInteger(i)||!backupSourceWeeks[i]){xAlert('یک هفته را انتخاب کن.');return}picks=[backupSourceWeeks[i]]}else if(kind==='selected'){picks=[...backupSelected].sort((a,b)=>a-b).map(i=>backupSourceWeeks[i]).filter(Boolean);if(!picks.length){xAlert('حداقل یک هفته را انتخاب کن.');return}}else picks=backupSourceWeeks.slice();backupSelectedWeeks=picks;const dest=kind==='current'?`این برنامه جایگزین هفته‌ی فعلی (${backupWeekLabel({key:getWeekKey(weekStart)})}) می‌شود.`:kind==='selected'?'هفته‌های انتخابی با تاریخ‌های متناظر جایگزین می‌شوند.':'تمام هفته‌ها و تنظیمات برنامه جایگزین می‌شوند.';$('restorePreview').innerHTML=`<div class="backup-preview"><h4>پیش‌نمایش قبل از بازیابی</h4><p class="backup-count">${dest}</p>${picks.slice(0,3).map(backupPreview).join('')}${picks.length>3?`<p class="backup-count">و ${faDigits(picks.length-3)} هفته‌ی دیگر…</p>`:''}${kind==='full'?`<p class="backup-count">قالب‌ها: ${faDigits((backupPayload.templates||[]).length)} · تنظیمات ذخیره‌شده نیز بازیابی می‌شوند.</p>`:''}</div><div class="backup-actions"><button class="btn" id="backupBack">بازگشت</button><div class="right"><button class="btn primary" id="backupApply">تأیید و بازیابی</button></div></div>`}else if(b.id==='backupBack'){$('restorePreview').innerHTML=''}else if(b.id==='backupApply'){const kind=document.querySelector('input[name="restoreKind"]:checked')?.value||'current',picks=backupSelectedWeeks||[];if(!picks.length)return;if(!await xConfirm('تغییرات پیش‌نمایش‌شده اعمال شوند؟ این کار اطلاعات مقصد را جایگزین می‌کند.','بازیابی',true))return;try{if(kind==='current'){const src=picks[0];weekData={...src,key:getWeekKey(weekStart),parts:DAYS.map((_,i)=>(src.parts[i]||[]).map(p=>({...p}))),note:src.note||'',rest:(src.rest||[]).slice(),restParts:src.restParts||{}};if(Array.isArray(src.exams))backupReplaceExams([src],true);saveWeek();render()}else{const previousWeeks=kind==='full'?await xAll():[];const tx=db.transaction(STORE,'readwrite');if(kind==='full'){tx.objectStore(STORE).clear();backupSourceWeeks.forEach(w=>tx.objectStore(STORE).put(w))}else picks.forEach(w=>tx.objectStore(STORE).put(w));await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=reject;tx.onabort=reject});if(kind==='full'){const keep=new Set(backupSourceWeeks.map(w=>w.key));previousWeeks.filter(w=>!keep.has(w.key)).forEach(w=>{if(typeof cloudQueueDelete==='function')cloudQueueDelete(w.key)});} (kind==='full'?backupSourceWeeks:picks).forEach(w=>{if(typeof cloudQueueWeek==='function')cloudQueueWeek(w)});if(kind==='selected'&&picks.some(w=>Array.isArray(w.exams)))backupReplaceExams(picks.filter(w=>Array.isArray(w.exams)),false);if(kind==='full'){if(backupPayload.localData&&typeof backupPayload.localData==='object'){for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('sp-')&&k!=='sp-bk')localStorage.removeItem(k)}}if(Array.isArray(backupPayload.templates))xReplaceTemplates(backupPayload.templates);if(backupPayload.settings&&[5,10,15].includes(Number(backupPayload.settings.bufferPercent)))localStorage.setItem('sp-buffer-pct',String(Number(backupPayload.settings.bufferPercent)));if(backupPayload.localData&&typeof backupPayload.localData==='object')Object.entries(backupPayload.localData).forEach(([k,v])=>{if(k.startsWith('sp-')&&k!=='sp-bk')localStorage.setItem(k,String(v))});if(backupPayload.profile)localStorage.setItem('sp-profile',JSON.stringify(backupPayload.profile))}await refreshWeek()}$('backupModal').classList.remove('show');toast('بازیابی انجام شد ✓')}catch(err){xAlert('بازیابی کامل نشد. فایل را بررسی کن و دوباره تلاش کن.')}}});
+$('backupClose').onclick=()=>$('backupModal').classList.remove('show');
+
 
 function xmlEscape(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('فایل آماده شد و دانلود می‌شود ✓')}
@@ -760,7 +837,7 @@ $('stName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal-backdrop').classList.remove('show'));
 document.querySelectorAll('.sheet-item').forEach(b=>b.addEventListener('click',()=>b.closest('.modal-backdrop').classList.remove('show')));
-['exportSheet','moreSheet','studentModal','noteModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).classList.remove('show')}));
+['exportSheet','moreSheet','studentModal','noteModal','templatesModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).classList.remove('show')}));
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('partModal').classList.contains('show'))closePart();document.querySelectorAll('.modal-backdrop.show:not(#dlg)').forEach(m=>m.classList.remove('show'))});
 if(!window.showDirectoryPicker)$('folderBtn').style.display='none';
 document.querySelectorAll('#durChips .chip').forEach(c=>c.onclick=()=>{$('duration').value=c.dataset.d});
@@ -911,10 +988,10 @@ const col=(t,items,xc,co)=>{x.textAlign='center';x.fillStyle=co;F(34,1);x.fillTe
 col('نقاط ضعف',w.weak,760,'#C0662B');col('نقاط قوت',w.strong,320,'#1F8F5F');
 c.toBlob(b=>saveReportBlob(b,'png'))}
 $('cardBtn').onclick=exportWeekCard;
-async function autoBackup(){try{const all=await xAll(),j=JSON.stringify({app:'StudyPlanner',version:1,profile:xProf(),weeks:all});let b=JSON.parse(localStorage.getItem('sp-bk')||'null');if(Array.isArray(b))b=b[b.length-1]||null;if(!b||Date.now()-b.t>3*36e5)localStorage.setItem('sp-bk',JSON.stringify({t:Date.now(),d:j}));if(reportDirectoryHandle&&await reportDirectoryHandle.queryPermission({mode:'readwrite'})==='granted'){const fh=await reportDirectoryHandle.getFileHandle('StudyPlanner-backup.json',{create:true}),w=await fh.createWritable();await w.write(j);await w.close();localStorage.setItem('sp-lastfile',Date.now())}}catch(e){}}
+async function autoBackup(){try{const all=await xAll(),local={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sp-')&&k!=='sp-bk')local[k]=localStorage.getItem(k)}const j=JSON.stringify({app:'StudyPlanner',version:2,kind:'full',profile:xProf(),weeks:all,templates:xTemplates(),settings:{bufferPercent:xBufferPercent()},localData:local});let b=JSON.parse(localStorage.getItem('sp-bk')||'null');if(Array.isArray(b))b=b[b.length-1]||null;if(!b||Date.now()-b.t>3*36e5)localStorage.setItem('sp-bk',JSON.stringify({t:Date.now(),d:j}));if(reportDirectoryHandle&&await reportDirectoryHandle.queryPermission({mode:'readwrite'})==='granted'){const fh=await reportDirectoryHandle.getFileHandle('StudyPlanner-backup.json',{create:true}),w=await fh.createWritable();await w.write(j);await w.close();localStorage.setItem('sp-lastfile',Date.now())}}catch(e){}}
 function xGetBk(){let b=JSON.parse(localStorage.getItem('sp-bk')||'null');return Array.isArray(b)?b[b.length-1]||null:b}
 function xRenderAuto(){const b=xGetBk();$('autoList').innerHTML=b?`<button class="sheet-item" id="autoRestore"><span class="ico">⟲</span><span><b>بازگردانی نسخه‌ی خودکار</b><small>${new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'short'}).format(b.t)}</small></span></button>`:''}
-$('autoList').onclick=async e=>{if(!e.target.closest('#autoRestore'))return;const b=xGetBk();if(!b)return;{const er=xCheckBackup(JSON.parse(b.d));if(er){xAlert(er);return}}if(!await xConfirm('نسخه‌ی خودکار برگردانده شود؟ هفته‌های هم‌تاریخ جایگزین می‌شوند.'))return;const tx=db.transaction(STORE,'readwrite');JSON.parse(b.d).weeks.forEach(w=>tx.objectStore(STORE).put(w));tx.oncomplete=()=>{$('moreSheet').classList.remove('show');refreshWeek();toast('نسخه برگردانده شد ✓')}};
+$('autoList').onclick=async e=>{if(!e.target.closest('#autoRestore'))return;const b=xGetBk();if(!b)return;const data=JSON.parse(b.d);const er=xCheckBackup(data);if(er){xAlert(er);return}backupPayload=data;backupSourceWeeks=(data.weeks||[]).slice().sort((a,b)=>a.key.localeCompare(b.key));backupSelected=new Set(backupSourceWeeks.map((w,i)=>w.key===getWeekKey(weekStart)?i:-1).filter(i=>i>=0));$('moreSheet').classList.remove('show');backupShowImport()};
 const _os=openSheet;openSheet=function(id){_os(id);if(id==='moreSheet')xRenderAuto()};
 $('exportBtn').addEventListener('click',()=>localStorage.setItem('sp-lastfile',Date.now()));
 setTimeout(()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();if(Date.now()-(+localStorage.getItem('sp-lastfile')||0)>7*864e5&&localStorage.getItem('sp-bk'))toast('یک هفته‌ست پشتیبان فایل نگرفتی؛ از «بیشتر» بگیر')}catch(e){}},3000);
@@ -924,6 +1001,27 @@ function xDialog(o){return new Promise(res=>{const d=$('dlg'),y=$('dlgYes'),n=$(
 function xConfirm(msg,yes,danger){return xDialog({title:'مطمئنی؟',msg,yes:yes||'تأیید',danger})}
 function xAlert(msg){return xDialog({msg,yes:'باشه',no:null})}
 async function xPick(title,list){const r=await xDialog({title,list});return typeof r==='number'?r:-1}
+/* ===== ذخیره‌ی شناور هفته ===== */
+function xBufferPercent(){const n=Number(localStorage.getItem('sp-buffer-pct'));return [5,10,15].includes(n)?n:10}
+function renderBufferPanel(){const el=$('bufferPanel');if(!el)return;const pct=xBufferPercent(),all=(weekData.parts||[]).flat(),total=all.reduce((a,p)=>a+(Number(p.duration)||0),0),goal=Number(xGoal)||0,target=Math.max(15,Math.round(goal*pct/100/15)*15),spare=Math.max(0,goal-total),kept=Math.min(target,spare),fill=target?Math.min(100,kept/target*100):0;let msg='';if(total>=goal)msg=`برنامه ${xMt(total-goal)} از هدف هفتگی جلوتر است؛ ذخیره‌ی شناور خالی شده.`;else if(kept>=target)msg=`ذخیره‌ی پیشنهادی کامل حفظ شده؛ ${xMt(spare-target)} هم تا هدف هفتگی جا داری.`;else msg=`${xMt(target-kept)} از ذخیره‌ی پیشنهادی با برنامه پر شده؛ می‌توانی بخشی از پارت‌ها را سبک‌تر یا جابه‌جا کنی.`;el.innerHTML=`<div class="buffer-card"><div class="buffer-head"><span class="buffer-title">◷ ذخیره‌ی شناور هفته</span><b>${xMt(kept)} <span class="muted" style="font-weight:400">از ${xMt(target)}</span></b></div><div class="buffer-copy">بخشی از هدف هفتگی را عمداً خالی بگذار تا برای جبران عقب‌افتادگی یا تغییرات ناخواسته جا داشته باشی.</div><div class="buffer-track"><i style="width:${fill}%"></i></div><div class="buffer-stats"><span>برنامه‌ریزی‌شده: ${xMt(total)}</span><span>فضای باقی‌مانده تا هدف: ${xMt(spare)}</span></div><div class="buffer-msg">${msg}</div><div class="buffer-controls"><span class="muted">ذخیره‌ی هدف:</span>${[5,10,15].map(v=>`<button class="chip${v===pct?' on':''}" data-buffer-pct="${v}">${v}٪</button>`).join('')}</div></div>`}
+$('bufferPanel').addEventListener('click',e=>{const b=e.target.closest('[data-buffer-pct]');if(!b)return;const n=Number(b.dataset.bufferPct);if(![5,10,15].includes(n))return;localStorage.setItem('sp-buffer-pct',String(n));renderBufferPanel();clearTimeout(xBk);xBk=setTimeout(autoBackup,2500);toast(`ذخیره‌ی شناور روی ${faDigits(n)}٪ تنظیم شد`)})
+
+/* ===== قالب‌های زنده ===== */
+function xTemplates(){try{const a=JSON.parse(localStorage.getItem('sp-templates')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function xTemplatePart(p){return{subject:String(p&&p.subject||SUBJECTS[0]),topic:String(p&&p.topic||''),duration:Math.max(0,Number(p&&p.duration)||0),tests:Math.max(0,Math.floor(Number(p&&p.tests)||0)),details:String(p&&p.details||'')}}
+function xNormalizeTemplate(t){if(!t||typeof t!=='object'||!String(t.name||'').trim()||!Array.isArray(t.parts))return null;const parts=DAYS.map((_,i)=>(Array.isArray(t.parts[i])?t.parts[i]:[]).slice(0,100).map(xTemplatePart));const rest=DAYS.map((_,i)=>!!(t.rest&&t.rest[i]));const restParts={};DAYS.forEach((_,i)=>{if(t.restParts&&Array.isArray(t.restParts[i]))restParts[i]=t.restParts[i].slice(0,100).map(xTemplatePart)});return{id:String(t.id||('tpl-'+Date.now()+'-'+Math.random().toString(36).slice(2,7))),name:String(t.name).trim().slice(0,40),createdAt:Number(t.createdAt)||Date.now(),updatedAt:Number(t.updatedAt)||Date.now(),parts,rest,restParts}}
+function xWriteTemplates(a){localStorage.setItem('sp-templates',JSON.stringify(a.slice(0,50)))}
+function xReplaceTemplates(a){const clean=(Array.isArray(a)?a:[]).map(xNormalizeTemplate).filter(Boolean).slice(0,50);xWriteTemplates(clean)}
+function xMergeTemplates(a){const current=xTemplates(),next=[...current];(Array.isArray(a)?a:[]).map(xNormalizeTemplate).filter(Boolean).forEach(t=>{let i=next.findIndex(q=>q.id===t.id||q.name.toLocaleLowerCase()===t.name.toLocaleLowerCase());if(i>=0)next[i]={...t,id:next[i].id,createdAt:next[i].createdAt||t.createdAt};else if(next.length<50)next.push(t)});xWriteTemplates(next)}
+function xCaptureTemplate(name,existing=null){const now=Date.now(),snapshot={parts:DAYS.map((_,i)=>(weekData.parts[i]||[]).map(xTemplatePart)),rest:DAYS.map((_,i)=>!!(weekData.rest||[])[i]),restParts:{}};DAYS.forEach((_,i)=>{if(weekData.restParts&&Array.isArray(weekData.restParts[i]))snapshot.restParts[i]=weekData.restParts[i].map(xTemplatePart)});return{id:existing?existing.id:'tpl-'+now+'-'+Math.random().toString(36).slice(2,7),name,createdAt:existing?existing.createdAt:now,updatedAt:now,...snapshot}}
+function xTemplateDate(t){try{return new Intl.DateTimeFormat('fa-IR',{dateStyle:'short'}).format(t)}catch(e){return''}}
+function xRenderTemplates(){const el=$('templateList'),ts=xTemplates().sort((a,b)=>(b.updatedAt||b.createdAt)-(a.updatedAt||a.createdAt));if(!ts.length){el.innerHTML='<div class="empty">هنوز قالبی نساخته‌ای. برنامه‌ی یک هفته را بچین و از همین‌جا ذخیره‌اش کن.</div>';return}el.innerHTML=ts.map(t=>{const count=(t.parts||[]).flat().length,mins=(t.parts||[]).flat().reduce((a,p)=>a+(Number(p.duration)||0),0),rests=(t.rest||[]).filter(Boolean).length;return`<div class="tpl-item"><div class="tpl-top"><div><div class="tpl-name">${esc(t.name)}</div><div class="tpl-meta">${xP(count)} پارت · ${xMt(mins)} · ${rests?xP(rests)+' روز استراحت · ':''}به‌روزرسانی ${xTemplateDate(t.updatedAt||t.createdAt)}</div></div></div><div class="tpl-actions"><button class="btn primary" data-tpl-apply="${esc(t.id)}">اعمال در این هفته</button><button class="btn" data-tpl-update="${esc(t.id)}">به‌روزرسانی از این هفته</button><button class="btn danger" data-tpl-delete="${esc(t.id)}">حذف</button></div></div>`}).join('')}
+function xTemplateOpen(){ $('templateName').value='';xRenderTemplates();$('templatesModal').classList.add('show') }
+$('templatesBtn').onclick=xTemplateOpen;
+$('saveTemplateBtn').onclick=async()=>{const name=$('templateName').value.trim();if(name.length<2){xAlert('برای قالب یک نام حداقل دوحرفی بنویس.');return}const current=xTemplates(),same=current.find(t=>t.name.toLocaleLowerCase()===name.toLocaleLowerCase());if(same){if(!await xConfirm(`قالب «${same.name}» با برنامه‌ی فعلی به‌روزرسانی شود؟`))return;const i=current.findIndex(t=>t.id===same.id);current[i]=xCaptureTemplate(same.name,same)}else{if(current.length>=50){xAlert('حداکثر ۵۰ قالب می‌توانی ذخیره کنی.');return}if(!(weekData.parts||[]).some(a=>a.length)&&!(weekData.rest||[]).some(Boolean)){xAlert('این هفته هنوز پارت یا روز استراحتی ندارد.');return}current.unshift(xCaptureTemplate(name))}xWriteTemplates(current);xRenderTemplates();$('templateName').value='';if(typeof xBk!=='undefined'){clearTimeout(xBk);xBk=setTimeout(autoBackup,2500)}toast(same?'قالب به‌روزرسانی شد ✓':'قالب ذخیره شد ✓')};
+$('templateList').addEventListener('click',async e=>{const b=e.target.closest('[data-tpl-apply],[data-tpl-update],[data-tpl-delete]');if(!b)return;const templates=xTemplates(),t=templates.find(q=>q.id===b.dataset.tplApply||q.id===b.dataset.tplUpdate||q.id===b.dataset.tplDelete);if(!t)return;if(b.dataset.tplApply){if(!await xConfirm(`قالب «${t.name}» روی برنامه‌ی هفته‌ی فعلی اعمال شود؟ پارت‌های فعلی جایگزین می‌شوند؛ یادداشت و آزمون‌ها حفظ می‌شوند.`,'اعمال قالب'))return;weekData.parts=DAYS.map((_,i)=>(t.parts[i]||[]).map(xTemplatePart));weekData.rest=DAYS.map((_,i)=>!!(t.rest||[])[i]);weekData.restParts={};DAYS.forEach((_,i)=>{if(t.restParts&&Array.isArray(t.restParts[i]))weekData.restParts[i]=t.restParts[i].map(xTemplatePart)});$('templatesModal').classList.remove('show');saveWeek();render();toast('قالب روی هفته‌ی فعلی اعمال شد ✓')}else if(b.dataset.tplUpdate){if(!await xConfirm(`محتوای قالب «${t.name}» با برنامه‌ی همین هفته جایگزین شود؟`,'به‌روزرسانی'))return;const i=templates.findIndex(q=>q.id===t.id);templates[i]=xCaptureTemplate(t.name,t);xWriteTemplates(templates);xRenderTemplates();if(typeof xBk!=='undefined'){clearTimeout(xBk);xBk=setTimeout(autoBackup,2500)}toast('قالب به‌روزرسانی شد ✓')}else if(b.dataset.tplDelete){if(!await xConfirm(`قالب «${t.name}» حذف شود؟`,'حذف',true))return;xWriteTemplates(templates.filter(q=>q.id!==t.id));xRenderTemplates();if(typeof xBk!=='undefined'){clearTimeout(xBk);xBk=setTimeout(autoBackup,2500)}toast('قالب حذف شد')}});
+
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&xDlgDone)xDlgDone(false)});
 
 function xDateBadge(){const d=new Date(),f=o=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o).format(d),h=d.getHours(),g=h<5?'شب بخیر':h<12?'صبح بخیر':h<17?'ظهر بخیر':h<20?'عصر بخیر':'شب بخیر',ic=h<5||h>=19?'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M12 10.5A5.5 5.5 0 0 1 5.5 4a5.5 5.5 0 1 0 6.5 6.5z" fill="#8F7BD8"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.2" fill="#F5B52E"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M13 3l-1.4 1.4M4.4 11.6L3 13" stroke="#F5B52E" stroke-width="1.4" stroke-linecap="round"/></svg>';$('dateBadge').innerHTML=`<div class="cal-ico"><i class="r1"></i><i class="r2"></i><div class="m">${f({month:'long'})}</div><div class="d">${f({day:'numeric'})}</div><div class="w">${f({weekday:'long'})}</div></div><div class="dtx"><div class="dg">${ic}${g}</div><div class="dw">${f({weekday:'long'})}</div><div class="dy">${f({year:'numeric',month:'long',day:'numeric'})}</div></div>`}
@@ -946,24 +1044,24 @@ function xApplyProfile(p){const c=XCUR[p.track][p.grade];SUBJECTS.length=0;SUBJE
 function xLogLoad(){try{return JSON.parse(localStorage.getItem('sp-log')||'{}')}catch(e){return{}}}
 function xLogFill(L,key,parts,rest){const[y,mo,d]=key.split('-').map(Number);(parts||[]).forEach((ps,i)=>{const k=getWeekKey(shiftDate(new Date(y,mo-1,d),i)),t=ps.reduce((a,p)=>a+(+p.duration||0),0),r=!!(rest&&rest[i]);if(t||r||L[k])L[k]=[t,r?1:0]})}
 function xLogWeek(){const L=xLogLoad();xLogFill(L,getWeekKey(weekStart),weekData.parts,weekData.rest);localStorage.setItem('sp-log',JSON.stringify(L))}
-async function xWipe(){const ws=await xAll(),L=xLogLoad();ws.forEach(w=>xLogFill(L,w.key,w.parts,w.rest));localStorage.setItem('sp-log',JSON.stringify(L));localStorage.setItem('sp-bk',JSON.stringify({t:Date.now(),d:JSON.stringify({app:'StudyPlanner',version:1,profile:xProf(),weeks:ws})}));await new Promise(r=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=r});undoStack=[];redoStack=[]}
+async function xWipe(){const ws=await xAll(),L=xLogLoad();ws.forEach(w=>xLogFill(L,w.key,w.parts,w.rest));localStorage.setItem('sp-log',JSON.stringify(L));localStorage.setItem('sp-bk',JSON.stringify({t:Date.now(),d:JSON.stringify({app:'StudyPlanner',version:1,profile:xProf(),weeks:ws,templates:xTemplates(),settings:{bufferPercent:xBufferPercent()}})}));localStorage.setItem('sp-templates','[]');await new Promise(r=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=r});ws.forEach(w=>{if(typeof cloudQueueDelete==='function')cloudQueueDelete(w.key)});undoStack=[];redoStack=[]}
 async function xSaveProfile(p){const o=xProf(),ch=o&&(o.track!==p.track||o.grade!==p.grade);if(ch&&!await xConfirm('با تغییر رشته یا پایه، برنامه‌های هفتگی قبلی پاک می‌شوند تا درس‌های پایه‌ی قبلی با برنامه‌ی جدید قاطی نشوند. استریک و تقویم مطالعه‌ات حفظ می‌شود و یک نسخه‌ی پشتیبان هم برای بازگردانی می‌ماند. ادامه می‌دهی؟','تغییر و پاک‌سازی',true))return false;if(ch)await xWipe();localStorage.setItem('sp-profile',JSON.stringify(p));xApplyProfile(p);if(ch)await refreshWeek();else render();return ch?2:1}
 function xSeg(el,val,cb){el.dataset.v=val||'';el.querySelectorAll('.chip').forEach(b=>{b.classList.toggle('on',b.dataset.v===String(val||''));b.onclick=()=>{el.dataset.v=b.dataset.v;el.querySelectorAll('.chip').forEach(o=>o.classList.toggle('on',o===b));cb&&cb()}})}
 function xWarn(){const p=xProf();$('pfWarn').style.display=p&&($('pfTrack').dataset.v!==p.track||$('pfGrade').dataset.v!==String(p.grade))?'':'none'}
 function xGoalForm(p){const row=(k,t,sub)=>`<div class="gl-row"><div class="gl-t"><b>${t}</b><small id="${p}${k}Sub">${sub}</small></div><div class="gl-in"><label><input type="number" id="${p}${k}H" min="0" max="14" inputmode="numeric"><span>ساعت</span></label><i>:</i><label><input type="number" id="${p}${k}M" min="0" max="55" step="5" inputmode="numeric"><span>دقیقه</span></label></div></div>`;return row('W','روزهای غیرتعطیل','شنبه تا چهارشنبه')+row('H','روزهای تعطیل','پنجشنبه و جمعه')+`<label class="gl-sw"><input type="checkbox" id="${p}S"><span class="sw"></span><b>پنجشنبه مدرسه می‌روم</b></label><div class="gl-sum" id="${p}Sum"></div>`}
-function xGoalRead(p){const n=id=>Math.max(0,Math.min(+$(id).value||0,999));return{wd:n(p+'WH')*60+n(p+'WM'),hd:n(p+'HH')*60+n(p+'HM'),school:$(p+'S').checked}}
-function xGoalOk(g){return g&&g.wd>=30&&g.wd<=840&&g.hd>=30&&g.hd<=840}
+function xGoalRead(p){const n=id=>$(id).value.trim()===''?0:Number($(id).value);return{wd:n(p+'WH')*60+n(p+'WM'),hd:n(p+'HH')*60+n(p+'HM'),school:$(p+'S').checked,wdH:n(p+'WH'),wdM:n(p+'WM'),hdH:n(p+'HH'),hdM:n(p+'HM')}}
+function xGoalOk(g){const validPair=(h,m)=>Number.isInteger(h)&&h>=0&&h<=14&&Number.isInteger(m)&&m>=0&&m<=55&&m%5===0;if(!g)return false;const wh=g.wdH===undefined?Math.floor(g.wd/60):g.wdH,wm=g.wdM===undefined?g.wd%60:g.wdM,hh=g.hdH===undefined?Math.floor(g.hd/60):g.hdH,hm=g.hdM===undefined?g.hd%60:g.hdM;return!!(validPair(wh,wm)&&validPair(hh,hm)&&g.wd>=30&&g.wd<=840&&g.hd>=30&&g.hd<=840)}
 function xGoalSum(p){const g=xGoalRead(p),sc=g.school,G=g.wd*(sc?6:5)+g.hd*(sc?1:2);$(p+'WSub').textContent=sc?'شنبه تا پنجشنبه':'شنبه تا چهارشنبه';$(p+'HSub').textContent=sc?'فقط جمعه':'پنجشنبه و جمعه';$(p+'Sum').innerHTML=xGoalOk(g)?`هدف هفتگی تو: <b>${xMt(G)}</b>`:'<span style="color:#C0662B">هر کدام را بین ۳۰ دقیقه تا ۱۴ ساعت بگذار</span>';return xGoalOk(g)}
 function xGoalFill(p,g){$(p+'WH').value=Math.floor(g.wd/60);$(p+'WM').value=g.wd%60;$(p+'HH').value=Math.floor(g.hd/60);$(p+'HM').value=g.hd%60;$(p+'S').checked=!!g.school;xGoalSum(p)}
 function xGoalLoad(){try{const g=JSON.parse(localStorage.getItem('sp-goal')||'null');return xGoalOk(g)?g:null}catch(e){return null}}
 function xApplyGoal(g){xG.wd=g.wd;xG.hd=g.hd;xG.school=!!g.school;xGoal=[0,1,2,3,4,5,6].reduce((a,i)=>a+(xHol(i)?g.hd:g.wd),0);xGreat=Math.round(xGoal*4/3/15)*15;xPress=Math.round(xGoal*5/3/15)*15}
-async function xRenameLegacy(){(await xAll()).forEach(w=>{let c=0;(w.parts||[]).forEach(ps=>ps.forEach(q=>{if(q.subject==='زبان خارجه'){q.subject='زبان';c=1}}));if(c)db.transaction(STORE,'readwrite').objectStore(STORE).put(w)})}
+async function xRenameLegacy(){(await xAll()).forEach(w=>{let c=0;(w.parts||[]).forEach(ps=>ps.forEach(q=>{if(q.subject==='زبان خارجه'){q.subject='زبان';c=1}}));if(c){db.transaction(STORE,'readwrite').objectStore(STORE).put(w);if(typeof cloudQueueWeek==='function')cloudQueueWeek(w)}})}
 function xStep(n){const a=$('lgS1'),b=$('lgS2'),from=n===2?a:b,to=n===2?b:a;from.classList.add('lg-out');setTimeout(()=>{from.style.display='none';from.classList.remove('lg-out');to.style.display='';to.classList.remove('lg-in');void to.offsetWidth;to.classList.add('lg-in')},330)}
 (function(){const card=document.querySelector('.lg-card'),s1=document.createElement('div');s1.id='lgS1';while(card.firstChild)s1.appendChild(card.firstChild);card.appendChild(s1);
 card.insertAdjacentHTML('beforeend','<div id="lgS2" style="display:none"><div id="lgMascot2"></div><h1 id="lgS2T">هدف مطالعه‌ی خودت</h1><p class="sub" id="lgS2Sub">هر روز چقدر می‌خواهی درس بخوانی؟ بعداً هم می‌توانی عوضش کنی.</p><div id="lgGoalBox"></div><button class="btn primary" id="lgStart" style="width:100%;min-height:52px;margin-top:12px;font-size:15px">شروع</button><button class="btn" id="lgBack" style="width:100%;margin-top:8px">بازگشت</button></div>');
 $('lgGoalBox').innerHTML=xGoalForm('lg');$('gmBox').innerHTML=xGoalForm('gm');
 const g0=xGoalLoad()||{wd:240,hd:360,school:false};xApplyGoal(g0);xGoalFill('lg',g0);
-[['lg','lgGoalBox','lgStart'],['gm','gmBox','gmSave']].forEach(([pf,bx,bt])=>['input','change'].forEach(ev=>$(bx).addEventListener(ev,()=>{$(bt).disabled=!xGoalSum(pf)})));
+[['lg','lgGoalBox','lgStart'],['gm','gmBox','gmSave']].forEach(([pf,bx,bt])=>['input','change'].forEach(ev=>$(bx).addEventListener(ev,e=>{const t=e.target;if(t&&t.type==='number'){const isMinute=/M$/.test(t.id),max=isMinute?55:14;let v=Number(t.value);if(t.value!==''&&Number.isFinite(v)){if(v<0)t.value='0';else if(v>max)t.value=String(max);if(isMinute&&ev==='change'&&Number(t.value)%5!==0)t.value=String(Math.round(Number(t.value)/5)*5)}}$(bt).disabled=!xGoalSum(pf)})));
 $('gmCancel').onclick=()=>$('goalModal').classList.remove('show');$('goalModal').addEventListener('click',e=>{if(e.target===$('goalModal'))$('goalModal').classList.remove('show')});
 $('gmSave').onclick=()=>{const g=xGoalRead('gm');if(!xGoalOk(g))return;localStorage.setItem('sp-goal',JSON.stringify(g));xApplyGoal(g);$('goalModal').classList.remove('show');render();toast('هدف هفتگی ذخیره شد ✓')};
 $('pfGoalBtn').onclick=()=>{$('studentModal').classList.remove('show');xGoalFill('gm',{wd:xG.wd,hd:xG.hd,school:xG.school});$('gmSave').disabled=false;$('goalModal').classList.add('show')};
@@ -980,7 +1078,7 @@ function xCard(){const p=xProf();if(!p)return;const days=Object.values(xLogLoad(
 function xFillEdit(){const p=xProf()||{};$('stName').value=p.name||'';xSeg($('pfTrack'),p.track,xWarn);xSeg($('pfGrade'),String(p.grade||''),xWarn);xWarn()}
 $('pfEditBtn').onclick=()=>{$('pfView').style.display='none';$('pfEdit').style.display='';xFillEdit()};$('pfClose').onclick=()=>$('studentModal').classList.remove('show');
 function xCheckBackup(data){const p=xProf();if(!p)return'';const bp=data&&data.profile;if(bp&&bp.track&&bp.grade){if(bp.track!==p.track||+bp.grade!==+p.grade)return`این فایل مربوط به «${XGR[bp.grade]||'؟'} ${XTR[bp.track]||'؟'}» است و با پروفایل فعلی (${XGR[p.grade]} ${XTR[p.track]}) هم‌خوان نیست. برای بازیابی، اول پروفایل را روی همان پایه و رشته بگذار.`;return''}
-const ok=new Set([...SUBJECTS,'زبان خارجه']),bad=new Set();(data.weeks||(data.parts?[data]:[])).forEach(w=>(w.parts||[]).forEach(ps=>ps.forEach(q=>{if(q&&q.subject&&!ok.has(q.subject))bad.add(q.subject)})));return bad.size?`این فایل درس‌هایی دارد که در پایه و رشته‌ی فعلی وجود ندارد (${[...bad].slice(0,4).join('، ')}). فایل پشتیبان باید مربوط به همین پایه و رشته باشد.`:''}
+const ok=new Set([...SUBJECTS,'زبان خارجه']),bad=new Set();(data.weeks||(data.parts?[data]:[])).forEach(w=>(w.parts||[]).forEach(ps=>ps.forEach(q=>{if(q&&q.subject&&!ok.has(q.subject))bad.add(q.subject)})));(data.templates||[]).forEach(t=>(t.parts||[]).forEach(ps=>(ps||[]).forEach(q=>{if(q&&q.subject&&!ok.has(q.subject))bad.add(q.subject)})));return bad.size?`این فایل درس‌هایی دارد که در پایه و رشته‌ی فعلی وجود ندارد (${[...bad].slice(0,4).join('، ')}). فایل پشتیبان باید مربوط به همین پایه و رشته باشد.`:''}
 async function xFirstCheck(){const ok=new Set([...SUBJECTS,'زبان خارجه']),bad=new Set();(await xAll()).forEach(w=>(w.parts||[]).forEach(ps=>ps.forEach(q=>{if(q.subject&&!ok.has(q.subject))bad.add(q.subject)})));if(bad.size&&await xConfirm(`در برنامه‌های قبلی درس‌هایی هست که در این پایه و رشته نیست (${[...bad].slice(0,4).join('، ')}). برای جلوگیری از قاطی شدن، برنامه‌های قبلی پاک شوند؟ استریک و تقویم حفظ می‌شود.`,'پاک شوند',true))await xWipe()}
 
 /* ===== نمای امروز، پیشنهاد، آزمون، روند، تازگی، هدف تطبیقی، رشد شکلک ===== */
@@ -1055,7 +1153,507 @@ ${ad?`<div class="adapt">${ad==='up'?'سه هفته‌ی پیاپی بالاتر
 <div class="lvrow">${mascot('happy',38,xLV)}<div style="flex:1"><b>سطح ${xP(xLV)} · ${XLN[xLV]}</b> · ${xP(Math.floor(h))} ساعت<div class="ebar"><i style="width:${nx?Math.min(100,(h-pv)/(nx-pv)*100):100}%;background:var(--accent)"></i></div></div></div>`}
 const _r4=render;render=function(){_r4();xGhosts();xSugBar();xToday();xHistPanel()};
 
-(async()=>{try{await openDB();let saved=localStorage.getItem('sp-theme');if(themes.includes(saved)){themeIndex=themes.indexOf(saved);document.body.dataset.theme=saved}weekStart=startOfSaturday(new Date());await refreshWeek();}catch(e){xAlert('مرورگر امکان ذخیره‌سازی محلی را فراهم نکرد. لطفاً در مرورگر اصلی گوشی یا لپ‌تاپ باز کن.')}})();
+/* ================= StudyFlow Cloud Sync =================
+ * Optional cloud layer. Local IndexedDB + LocalStorage remain the primary
+ * working copy; cloud is an additional synchronized copy.
+ */
+const CLOUD_API = 'https://studyflow-api.arman-pourheydari.workers.dev';
+const CLOUD_TOKEN_KEY = 'sf-cloud-token';
+const CLOUD_META_KEY = 'sf-cloud-meta:';
+const CLOUD_CONFLICT_KEY = 'sf-cloud-conflicts:';
+const CLOUD_PENDING_SECRET_KEY = 'sf-cloud-pending-secret';
+const CLOUD_LAST_USER_KEY = 'sf-cloud-last-user';
+let cloudUser = null;
+let cloudActiveUserId = localStorage.getItem(CLOUD_LAST_USER_KEY) || null;
+let cloudApplying = false;
+let cloudBusy = false;
+let cloudStateTimer = null;
+let cloudReconnectTimer = null;
+const cloudWeekTimers = new Map();
+let cloudDeleteFlushBusy = false;
+let cloudDeleteFlushAgain = false;
+let cloudDeleteFlushTimer = null;
+let cloudConflicts = cloudReadConflicts();
+
+function cloudToken(){ return localStorage.getItem(CLOUD_TOKEN_KEY) || ''; }
+function cloudAccountStorageKey(prefix){return prefix+(cloudActiveUserId||'anonymous');}
+function cloudMeta(){
+  try { const v=JSON.parse(localStorage.getItem(cloudAccountStorageKey(CLOUD_META_KEY))||'{}'); return v&&typeof v==='object'?v:{weeks:{}}; }
+  catch { return {weeks:{}}; }
+}
+function cloudSaveMeta(v){ localStorage.setItem(cloudAccountStorageKey(CLOUD_META_KEY), JSON.stringify(v)); }
+function cloudReadConflicts(){
+  try { const v=JSON.parse(localStorage.getItem(cloudAccountStorageKey(CLOUD_CONFLICT_KEY))||'{"weeks":{},"state":null}'); return v&&typeof v==='object'?{weeks:v.weeks||{},state:v.state||null}:{weeks:{},state:null}; }
+  catch { return {weeks:{},state:null}; }
+}
+function cloudSetUser(user){
+  if(user?.id){
+    if(user.id!==cloudActiveUserId){cloudActiveUserId=user.id;cloudConflicts=cloudReadConflicts();}
+    localStorage.setItem(CLOUD_LAST_USER_KEY,user.id);
+    cloudUser=user;
+  }else{
+    // Keep the last account scope while logged out so local deletions can be
+    // queued for that account and applied safely after the next login.
+    cloudUser=null;
+  }
+}
+function cloudSaveConflicts(){
+  localStorage.setItem(cloudAccountStorageKey(CLOUD_CONFLICT_KEY),JSON.stringify(cloudConflicts));
+  cloudRenderConflicts();
+  cloudRenderStatus();
+}
+function cloudStable(value){
+  if(Array.isArray(value))return value.map(cloudStable);
+  if(value&&typeof value==='object'){
+    const out={}; Object.keys(value).sort().forEach(k=>out[k]=cloudStable(value[k])); return out;
+  }
+  return value;
+}
+async function cloudHash(value){
+  const raw=JSON.stringify(cloudStable(value));
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function cloudLocalState(){
+  const localData={};
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(key&&key.startsWith('sp-')&&key!=='sp-bk'&&key!=='sp-lastfile')localData[key]=localStorage.getItem(key);
+  }
+  return {localData};
+}
+function cloudStateEmpty(state){return !state||!state.localData||Object.keys(state.localData).length===0;}
+function cloudApiErrorText(code){
+  const map={
+    email_exists:'این ایمیل قبلاً برای یک حساب ثبت شده است.',
+    invalid_email:'ایمیل واردشده معتبر نیست.',
+    invalid_credentials:'ایمیل یا کلید ورود اشتباه است.',
+    invalid_recovery:'ایمیل یا کد بازیابی اشتباه است.',
+    too_many_attempts:'تلاش‌های زیادی انجام شده؛ ۱۵ دقیقه بعد دوباره امتحان کن.',
+    unauthorized:'نشست حساب منقضی شده است؛ دوباره وارد شو.',
+    version_conflict:'این اطلاعات روی دستگاه دیگری هم تغییر کرده است.',
+    week_too_large:'حجم اطلاعات این هفته بیش از حد مجاز است.',
+    state_too_large:'حجم تنظیمات و اطلاعات پروفایل بیش از حد مجاز است.',
+    origin_not_allowed:'آدرس سایت در تنظیمات Worker مجاز نیست.'
+  };
+  return map[code]||'ارتباط با فضای ابری انجام نشد. اتصال و تنظیمات Worker را بررسی کن.';
+}
+async function cloudApi(path, options={}){
+  const headers={'Content-Type':'application/json'};
+  if(options.auth!==false&&cloudToken())headers.Authorization='Bearer '+cloudToken();
+  let response;
+  try{
+    response=await fetch(CLOUD_API+path,{method:options.method||'GET',headers,body:options.body===undefined?undefined:JSON.stringify(options.body),cache:'no-store'});
+  }catch(e){throw new Error('NETWORK');}
+  let data={}; try{data=await response.json()}catch{}
+  if(!response.ok){const err=new Error(data.error||'api_error');err.status=response.status;err.data=data;throw err;}
+  return data;
+}
+function cloudPutWeekLocal(plan){
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE,'readwrite'); tx.objectStore(STORE).put(plan);
+    tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error||new Error('IndexedDB write failed')); tx.onabort=()=>reject(tx.error||new Error('IndexedDB write aborted'));
+  });
+}
+function cloudDeleteWeekLocal(key){
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE,'readwrite'); tx.objectStore(STORE).delete(key);
+    tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error||new Error('IndexedDB delete failed')); tx.onabort=()=>reject(tx.error||new Error('IndexedDB delete aborted'));
+  });
+}
+function cloudAddWeekConflict(key,local,remote){
+  cloudConflicts.weeks[key]={key,local:local||null,remote:remote||null,localDeleted:!local};
+  cloudSaveConflicts();
+}
+function cloudAddStateConflict(local,remote,remoteUpdatedAt){
+  cloudConflicts.state={local:local||{localData:{}},remote:remote||{localData:{}},remoteUpdatedAt:remoteUpdatedAt??null};
+  cloudSaveConflicts();
+}
+function cloudSetWeekMeta(meta,key,localHash,remoteUpdatedAt){
+  meta.weeks=meta.weeks||{};
+  meta.weeks[key]={localHash,remoteUpdatedAt};
+}
+async function cloudPushWeek(plan,expectedUpdatedAt){
+  if(!cloudToken()||!plan||!plan.key)return false;
+  const key=plan.key,localHash=await cloudHash(plan);
+  try{
+    const result=await cloudApi('/api/weeks/'+encodeURIComponent(key),{method:'PUT',body:{plan,expectedUpdatedAt}});
+    const meta=cloudMeta(); cloudSetWeekMeta(meta,key,localHash,result.updatedAt); cloudSaveMeta(meta);
+    cloudRenderStatus(); return true;
+  }catch(err){
+    if(err.status===409){cloudAddWeekConflict(key,plan,err.data?.current||null);return false;}
+    cloudSetStatus('تغییرات محلی ذخیره شد؛ ارسال به ابر بعداً دوباره امتحان می‌شود.');
+    return false;
+  }
+}
+function cloudQueueWeek(plan){
+  const accountId=cloudActiveUserId;
+  if(!cloudToken()||!accountId||!plan||!plan.key)return;
+  const key=plan.key; clearTimeout(cloudWeekTimers.get(key));
+  cloudWeekTimers.set(key,setTimeout(async()=>{
+    cloudWeekTimers.delete(key);
+    if(!cloudToken()||cloudActiveUserId!==accountId)return;
+    if(cloudBusy){cloudQueueWeek(plan);return;}
+    const meta=cloudMeta(),known=meta.weeks&&meta.weeks[key];
+    await cloudPushWeek(cloneData(plan),known?known.remoteUpdatedAt:null);
+  },900));
+}
+function cloudQueueDelete(key){
+  const accountId=cloudActiveUserId;
+  if(!key||!accountId)return;
+  const meta=cloudMeta(); meta.pendingDeletes=Array.from(new Set([...(meta.pendingDeletes||[]),key])); cloudSaveMeta(meta);
+  if(cloudToken()){clearTimeout(cloudDeleteFlushTimer);cloudDeleteFlushTimer=setTimeout(()=>{if(cloudActiveUserId!==accountId||!cloudToken())return;if(cloudBusy){cloudQueueDeleteFlush(accountId);return;}cloudFlushPendingDeletes();},500);}
+}
+function cloudQueueDeleteFlush(accountId){
+  clearTimeout(cloudDeleteFlushTimer);
+  cloudDeleteFlushTimer=setTimeout(()=>{if(cloudActiveUserId===accountId&&cloudToken()){if(cloudBusy)cloudQueueDeleteFlush(accountId);else cloudFlushPendingDeletes();}},500);
+}
+async function cloudFlushPendingDeletes(){
+  if(!cloudToken())return;
+  if(cloudDeleteFlushBusy){cloudDeleteFlushAgain=true;return;}
+  cloudDeleteFlushBusy=true;
+  try{
+    const meta=cloudMeta(),pending=[...(meta.pendingDeletes||[])];
+    for(const key of pending){
+      const known=meta.weeks&&meta.weeks[key];
+      try{
+        const result=await cloudApi('/api/weeks/'+encodeURIComponent(key),{method:'DELETE',body:{expectedUpdatedAt:known&&known.remoteUpdatedAt!=null?known.remoteUpdatedAt:null}});
+        cloudSetWeekMeta(meta,key,'',result.updatedAt);
+        meta.pendingDeletes=(meta.pendingDeletes||[]).filter(k=>k!==key); cloudSaveMeta(meta);
+      }catch(err){
+        if(err.status===409){cloudAddWeekConflict(key,null,err.data?.current||null);meta.pendingDeletes=(meta.pendingDeletes||[]).filter(k=>k!==key);cloudSaveMeta(meta);}
+        else break;
+      }
+    }
+  }finally{
+    cloudDeleteFlushBusy=false;
+    if(cloudDeleteFlushAgain){cloudDeleteFlushAgain=false;clearTimeout(cloudDeleteFlushTimer);cloudDeleteFlushTimer=setTimeout(()=>cloudFlushPendingDeletes(),350);}
+  }
+}
+async function cloudPushState(state,expectedUpdatedAt){
+  if(!cloudToken())return false;
+  const localHash=await cloudHash(state);
+  try{
+    const result=await cloudApi('/api/state',{method:'PUT',body:{state,expectedUpdatedAt}});
+    const meta=cloudMeta();meta.state={localHash,remoteUpdatedAt:result.updatedAt};cloudSaveMeta(meta);cloudRenderStatus();return true;
+  }catch(err){
+    if(err.status===409){cloudAddStateConflict(state,err.data?.current?.state||null,err.data?.current?.updatedAt??null);return false;}
+    cloudSetStatus('تنظیمات محلی ذخیره شد؛ ارسال به ابر بعداً دوباره امتحان می‌شود.');return false;
+  }
+}
+function cloudQueueState(){
+  const accountId=cloudActiveUserId;
+  if(!cloudToken()||!accountId||cloudApplying)return;
+  clearTimeout(cloudStateTimer);
+  cloudStateTimer=setTimeout(async()=>{
+    if(!cloudToken()||cloudActiveUserId!==accountId)return;
+    if(cloudBusy){cloudQueueState();return;}
+    const meta=cloudMeta();
+    await cloudPushState(cloudLocalState(),meta.state?meta.state.remoteUpdatedAt:null);
+  },1500);
+}
+async function cloudApplyRemoteState(state){
+  if(!state||!state.localData)return;
+  cloudApplying=true;
+  try{
+    for(let i=localStorage.length-1;i>=0;i--){
+      const key=localStorage.key(i);
+      if(key&&key.startsWith('sp-')&&key!=='sp-bk'&&key!=='sp-lastfile')localStorage.removeItem(key);
+    }
+    for(const [key,value] of Object.entries(state.localData)){
+      if(key.startsWith('sp-')&&key!=='sp-bk'&&key!=='sp-lastfile')localStorage.setItem(key,String(value));
+    }
+  }finally{cloudApplying=false;}
+}
+async function cloudMergeSnapshot(isNewAccount=false){
+  if(cloudBusy)return;
+  cloudBusy=true; cloudSetStatus('در حال بررسی و همگام‌سازی…');
+  let stateWasApplied=false;
+  try{
+    const snapshot=await cloudApi('/api/sync');
+    const meta=cloudMeta();meta.weeks=meta.weeks||{};
+    const localWeeks=await xAll(),localMap=new Map(localWeeks.map(w=>[w.key,w]));
+    const remoteMap=new Map((snapshot.weeks||[]).map(w=>[w.weekId,w]));
+
+    if(isNewAccount){
+      let migrationFailures=0;
+      for(const local of localWeeks){
+        const ok=await cloudPushWeek(local,null);
+        if(!ok)migrationFailures++;
+      }
+      const state=cloudLocalState();
+      if(!cloudStateEmpty(state)&&!await cloudPushState(state,null))migrationFailures++;
+      await cloudFlushPendingDeletes();
+      if(migrationFailures){
+        cloudSetStatus(`حساب ساخته شد؛ انتقال ${migrationFailures} بخش کامل نشد. اطلاعات محلی حفظ شده و با همگام‌سازی بعدی دوباره ارسال می‌شود.`);
+        return {stateWasApplied:false,migrationComplete:false};
+      }
+      cloudSetStatus('انتقال اولیه‌ی اطلاعات این دستگاه انجام شد.');
+      return {stateWasApplied:false,migrationComplete:true};
+    }
+
+    // First import remote weeks that do not exist locally; otherwise compare revisions.
+    for(const remote of remoteMap.values()){
+      const local=localMap.get(remote.weekId),prior=meta.weeks[remote.weekId];
+      if(remote.deleted){
+        if(!local){cloudSetWeekMeta(meta,remote.weekId,'',remote.updatedAt);continue;}
+        const localHash=await cloudHash(local);
+        if(!prior){cloudAddWeekConflict(remote.weekId,local,remote);continue;}
+        const localChanged=localHash!==prior.localHash;
+        const remoteChanged=remote.updatedAt!==prior.remoteUpdatedAt;
+        if(localChanged&&remoteChanged){cloudAddWeekConflict(remote.weekId,local,remote);continue;}
+        if(remoteChanged&&!localChanged){await cloudDeleteWeekLocal(remote.weekId);cloudSetWeekMeta(meta,remote.weekId,'',remote.updatedAt);}
+        else if(localChanged&&!remoteChanged){
+        await cloudPushWeek(local,prior.remoteUpdatedAt);
+        const latest=cloudMeta();if(latest.weeks&&latest.weeks[remote.weekId])meta.weeks[remote.weekId]=latest.weeks[remote.weekId];
+      }
+        else cloudSetWeekMeta(meta,remote.weekId,'',remote.updatedAt);
+        continue;
+      }
+      if(!local){
+        if((cloudMeta().pendingDeletes||[]).includes(remote.weekId)||cloudConflicts.weeks[remote.weekId])continue;
+        await cloudPutWeekLocal(remote.plan);cloudSetWeekMeta(meta,remote.weekId,await cloudHash(remote.plan),remote.updatedAt);continue;
+      }
+      const localHash=await cloudHash(local),remoteHash=await cloudHash(remote.plan);
+      if(localHash===remoteHash){cloudSetWeekMeta(meta,remote.weekId,localHash,remote.updatedAt);continue;}
+      if(!prior){cloudAddWeekConflict(remote.weekId,local,remote);continue;}
+      const localChanged=localHash!==prior.localHash;
+      const remoteChanged=remote.updatedAt!==prior.remoteUpdatedAt;
+      if(localChanged&&remoteChanged){cloudAddWeekConflict(remote.weekId,local,remote);}
+      else if(remoteChanged&&!localChanged){await cloudPutWeekLocal(remote.plan);cloudSetWeekMeta(meta,remote.weekId,remoteHash,remote.updatedAt);}
+      else if(localChanged&&!remoteChanged){
+        await cloudPushWeek(local,prior.remoteUpdatedAt);
+        const latest=cloudMeta();if(latest.weeks&&latest.weeks[remote.weekId])meta.weeks[remote.weekId]=latest.weeks[remote.weekId];
+      }
+      else cloudAddWeekConflict(remote.weekId,local,remote);
+    }
+
+    // Upload local-only weeks. A remote tombstone is represented in remoteMap,
+    // so this branch cannot accidentally recreate a deleted week.
+    for(const local of localWeeks){
+      if(!remoteMap.has(local.key)){
+        const known=meta.weeks[local.key];
+        if(known&&known.remoteUpdatedAt!=null){cloudAddWeekConflict(local.key,local,null);continue;}
+        await cloudPushWeek(local,null);
+        const latest=cloudMeta();if(latest.weeks&&latest.weeks[local.key])meta.weeks[local.key]=latest.weeks[local.key];
+      }
+    }
+
+    // Merge profile, preferences, templates, exams and study-log data.
+    const localState=cloudLocalState(),localStateHash=await cloudHash(localState);
+    const remoteState=snapshot.state,priorState=meta.state;
+    if(!remoteState){
+      if(!cloudStateEmpty(localState))await cloudPushState(localState,null);
+    }else if(cloudStateEmpty(localState)){
+      await cloudApplyRemoteState(remoteState);meta.state={localHash:await cloudHash(remoteState),remoteUpdatedAt:snapshot.stateUpdatedAt};stateWasApplied=true;
+    }else{
+      const remoteStateHash=await cloudHash(remoteState);
+      if(localStateHash===remoteStateHash){meta.state={localHash:localStateHash,remoteUpdatedAt:snapshot.stateUpdatedAt};}
+      else if(!priorState){cloudAddStateConflict(localState,remoteState,snapshot.stateUpdatedAt);}
+      else{
+        const localChanged=localStateHash!==priorState.localHash;
+        const remoteChanged=snapshot.stateUpdatedAt!==priorState.remoteUpdatedAt;
+        if(localChanged&&remoteChanged)cloudAddStateConflict(localState,remoteState,snapshot.stateUpdatedAt);
+        else if(remoteChanged&&!localChanged){await cloudApplyRemoteState(remoteState);meta.state={localHash:remoteStateHash,remoteUpdatedAt:snapshot.stateUpdatedAt};stateWasApplied=true;}
+        else if(localChanged&&!remoteChanged){
+          await cloudPushState(localState,priorState.remoteUpdatedAt);
+          const latest=cloudMeta();if(latest.state)meta.state=latest.state;
+        }
+        else cloudAddStateConflict(localState,remoteState,snapshot.stateUpdatedAt);
+      }
+    }
+    const latestMeta=cloudMeta();
+    latestMeta.weeks={...(latestMeta.weeks||{}),...(meta.weeks||{})};
+    if(meta.state)latestMeta.state=meta.state;
+    cloudSaveMeta(latestMeta);
+    await cloudFlushPendingDeletes();
+    cloudRenderStatus();
+    cloudSetStatus(Object.keys(cloudConflicts.weeks).length||cloudConflicts.state?'برای چند مورد، انتخاب نسخه لازم است.':'همگام‌سازی تمام شد.');
+  }catch(err){
+    if(err.status===401){localStorage.removeItem(CLOUD_TOKEN_KEY);cloudSetUser(null);cloudRenderStatus();}
+    cloudSetStatus(err.message==='NETWORK'?'فضای ابری در دسترس نیست؛ نسخه‌ی محلی بدون مشکل کار می‌کند.':cloudApiErrorText(err.message));
+  }finally{cloudBusy=false;cloudRenderStatus();}
+  return {stateWasApplied};
+}
+function cloudSetStatus(message){const el=$('cloudSyncStatus');if(el)el.textContent=message;}
+function cloudRenderStatus(){
+  const conflicts=Object.keys(cloudConflicts.weeks||{}).length+(cloudConflicts.state?1:0);
+  const status=cloudUser?`${cloudUser.email}${conflicts?' · '+conflicts+' تعارض':''}`:'حساب ابری متصل نیست';
+  const a=$('cloudAccountStatus');if(a)a.textContent=status;
+  const b=$('cloudOpenStatus');if(b)b.textContent=cloudUser?(conflicts?'نیازمند بررسی':'متصل'):'فعال‌نشده';
+  const logged=$('cloudLoggedIn'),loggedOut=$('cloudLoggedOut');
+  if(logged)logged.hidden=!cloudUser;if(loggedOut)loggedOut.hidden=!!cloudUser;
+  const label=$('cloudUserLabel');if(label)label.textContent=cloudUser?cloudUser.email:'';
+  cloudRenderConflicts();
+}
+function cloudRenderConflicts(){
+  const box=$('cloudConflictList');if(!box)return;
+  const weeks=Object.values(cloudConflicts.weeks||{}),items=[];
+  if(cloudConflicts.state){items.push(`<div class="cloud-conflict"><b>پروفایل و تنظیمات</b><p>اطلاعات این دستگاه و فضای ابری متفاوت‌اند.</p><div class="cloud-conflict-actions"><button class="btn" data-cloud-state-choice="local">نگه‌داشتن این دستگاه</button><button class="btn primary" data-cloud-state-choice="remote">استفاده از نسخه‌ی ابر</button></div></div>`);}
+  weeks.forEach(c=>{
+    const label=c.key||'هفته';
+    const localText=c.localDeleted?'این هفته در این دستگاه حذف شده است.':'نسخه‌ی این دستگاه موجود است.';
+    const remoteText=!c.remote?'نسخه‌ی ابری در دسترس نیست.':(c.remote.deleted?'نسخه‌ی ابری حذف شده است.':'نسخه‌ی ابری نیز تغییر کرده است.');
+    items.push(`<div class="cloud-conflict"><b>${esc(label)}</b><p>${localText} ${remoteText}</p><div class="cloud-conflict-actions"><button class="btn" data-cloud-week-choice="local" data-cloud-week="${esc(label)}">نسخه‌ی این دستگاه</button><button class="btn primary" data-cloud-week-choice="remote" data-cloud-week="${esc(label)}">نسخه‌ی ابر</button></div></div>`);
+  });
+  box.innerHTML=items.length?`<div class="cloud-conflicts-title">نیاز به انتخاب نسخه (${items.length})</div>${items.join('')}`:'';
+}
+function cloudShowOneTimeSecrets(){
+  const panel=$('cloudOneTimePanel'),key=$('cloudOneTimeKey'),recovery=$('cloudOneTimeRecovery');
+  if(!panel||!key||!recovery)return;
+  let data=null;try{data=JSON.parse(localStorage.getItem(CLOUD_PENDING_SECRET_KEY)||'null')}catch{}
+  if(!data){panel.hidden=true;return;}
+  key.textContent=data.accountKey||'';recovery.textContent=data.recoveryCode||'';panel.hidden=false;
+}
+function cloudOpen(){
+  $('moreSheet')?.classList.remove('show');
+  $('cloudModal').classList.add('show');
+  cloudRenderStatus();cloudShowOneTimeSecrets();
+}
+function cloudClose(){$('cloudModal').classList.remove('show');}
+function cloudSetBusy(button,busy,text){if(!button)return;button.disabled=busy;if(text!==undefined)button.textContent=text;}
+async function cloudRegister(){
+  const email=$('cloudEmail').value.trim().toLowerCase(),button=$('cloudRegisterBtn');
+  if(!email){cloudSetStatus('ایمیل را وارد کن.');return;}
+  cloudSetBusy(button,true,'در حال ساخت حساب…');
+  try{
+    const result=await cloudApi('/api/register',{method:'POST',auth:false,body:{email}});
+    localStorage.setItem(CLOUD_TOKEN_KEY,result.token);localStorage.setItem(CLOUD_PENDING_SECRET_KEY,JSON.stringify({accountKey:result.accountKey,recoveryCode:result.recoveryCode}));
+    cloudSetUser(result.user);cloudSetStatus('حساب ساخته شد؛ در حال انتقال اطلاعات قبلی…');cloudRenderStatus();cloudShowOneTimeSecrets();
+    await cloudMergeSnapshot(true);await refreshWeek();render();cloudRenderStatus();
+  }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
+  finally{cloudSetBusy(button,false,'ساخت حساب و انتقال اطلاعات');}
+}
+async function cloudLogin(){
+  const email=$('cloudEmail').value.trim().toLowerCase(),accountKey=$('cloudAccountKey').value.trim(),button=$('cloudLoginBtn');
+  if(!email||!accountKey){cloudSetStatus('ایمیل و کلید ورود را کامل کن.');return;}
+  cloudSetBusy(button,true,'در حال ورود…');
+  try{
+    const result=await cloudApi('/api/login',{method:'POST',auth:false,body:{email,accountKey}});
+    localStorage.setItem(CLOUD_TOKEN_KEY,result.token);cloudSetUser(result.user);cloudSetStatus('ورود موفق؛ در حال بررسی اطلاعات…');cloudRenderStatus();
+    const outcome=await cloudMergeSnapshot(false);await refreshWeek();render();cloudRenderStatus();
+    $('cloudAccountKey').value='';
+    if(outcome?.stateWasApplied){cloudSetStatus('تنظیمات ابری دریافت شد؛ صفحه به‌روزرسانی می‌شود.');setTimeout(()=>location.reload(),450);}
+  }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
+  finally{cloudSetBusy(button,false,'ورود و همگام‌سازی');}
+}
+async function cloudRecover(){
+  const email=$('cloudEmail').value.trim().toLowerCase(),recoveryCode=$('cloudRecoveryCode').value.trim(),button=$('cloudRecoverBtn');
+  if(!email||!recoveryCode){cloudSetStatus('ایمیل و کد بازیابی را کامل کن.');return;}
+  cloudSetBusy(button,true,'در حال بازیابی…');
+  try{
+    const result=await cloudApi('/api/recover',{method:'POST',auth:false,body:{email,recoveryCode}});
+    localStorage.setItem(CLOUD_TOKEN_KEY,result.token);localStorage.setItem(CLOUD_PENDING_SECRET_KEY,JSON.stringify({accountKey:result.accountKey,recoveryCode:result.recoveryCode}));
+    cloudSetUser(result.user);cloudSetStatus('کلید جدید ساخته شد. هر دو کلید جدید را ذخیره کن.');cloudRenderStatus();cloudShowOneTimeSecrets();
+    const outcome=await cloudMergeSnapshot(false);await refreshWeek();render();
+    if(outcome?.stateWasApplied)setTimeout(()=>location.reload(),450);
+  }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
+  finally{cloudSetBusy(button,false,'بازیابی حساب');}
+}
+async function cloudLogout(){
+  try{await cloudApi('/api/logout',{method:'POST',body:{}});}catch{}
+  localStorage.removeItem(CLOUD_TOKEN_KEY);cloudSetUser(null);cloudRenderStatus();cloudSetStatus('از حساب ابری خارج شدی. اطلاعات محلی دست‌نخورده باقی ماند.');
+}
+async function cloudResolveWeek(key,choice){
+  const c=cloudConflicts.weeks[key];if(!c)return;
+  try{
+    const meta=cloudMeta(),remote=c.remote;
+    if(choice==='remote'){
+      if(!remote||remote.deleted)await cloudDeleteWeekLocal(key);else await cloudPutWeekLocal(remote.plan);
+      cloudSetWeekMeta(meta,key,remote&&!remote.deleted?await cloudHash(remote.plan):'',remote?.updatedAt??null);
+    }else{
+      if(c.localDeleted){
+        const result=await cloudApi('/api/weeks/'+encodeURIComponent(key),{method:'DELETE',body:{expectedUpdatedAt:remote?.updatedAt??null}});
+        cloudSetWeekMeta(meta,key,'',result.updatedAt);
+      }else{
+        const result=await cloudApi('/api/weeks/'+encodeURIComponent(key),{method:'PUT',body:{plan:c.local,expectedUpdatedAt:remote?.updatedAt??null}});
+        cloudSetWeekMeta(meta,key,await cloudHash(c.local),result.updatedAt);
+      }
+    }
+    delete cloudConflicts.weeks[key];cloudSaveMeta(meta);cloudSaveConflicts();
+    if(key===getWeekKey(weekStart)){await refreshWeek();render();}
+  }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
+}
+async function cloudResolveState(choice){
+  const c=cloudConflicts.state;if(!c)return;
+  try{
+    const meta=cloudMeta();
+    if(choice==='remote'){
+      await cloudApplyRemoteState(c.remote);
+      meta.state={localHash:await cloudHash(c.remote),remoteUpdatedAt:c.remoteUpdatedAt};
+      cloudSaveMeta(meta);cloudConflicts.state=null;cloudSaveConflicts();cloudSetStatus('نسخه‌ی ابری انتخاب شد؛ صفحه به‌روزرسانی می‌شود.');setTimeout(()=>location.reload(),350);return;
+    }
+    const result=await cloudApi('/api/state',{method:'PUT',body:{state:c.local,expectedUpdatedAt:c.remoteUpdatedAt}});
+    meta.state={localHash:await cloudHash(c.local),remoteUpdatedAt:result.updatedAt};cloudSaveMeta(meta);cloudConflicts.state=null;cloudSaveConflicts();
+  }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
+}
+async function cloudBootSync(){
+  if(!cloudToken()){cloudRenderStatus();return;}
+  try{
+    const result=await cloudApi('/api/me');cloudSetUser(result.user);
+    const outcome=await cloudMergeSnapshot(false);
+    if(outcome?.stateWasApplied){location.reload();return;}
+  }catch(err){
+    if(err.status===401){localStorage.removeItem(CLOUD_TOKEN_KEY);cloudSetUser(null);cloudSetStatus('نشست حساب منقضی شده؛ برای همگام‌سازی دوباره وارد شو.');}
+    else cloudSetStatus('فضای ابری فعلاً در دسترس نیست؛ ذخیره‌سازی محلی فعال است.');
+  }
+  cloudRenderStatus();
+}
+function cloudScheduleReconnectSync(){
+  const accountId=cloudActiveUserId;
+  if(!cloudToken()||!accountId)return;
+  clearTimeout(cloudReconnectTimer);
+  cloudReconnectTimer=setTimeout(async()=>{
+    if(!cloudToken()||cloudActiveUserId!==accountId)return;
+    if(cloudBusy){cloudScheduleReconnectSync();return;}
+    cloudSetStatus('اتصال برقرار شد؛ در حال همگام‌سازی تغییرات…');
+    const outcome=await cloudMergeSnapshot(false);
+    if(outcome?.stateWasApplied)location.reload();
+  },1000);
+}
+window.addEventListener('online',cloudScheduleReconnectSync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudScheduleReconnectSync();});
+
+$('cloudOpenBtn').onclick=cloudOpen;
+$('cloudModal').addEventListener('click',e=>{if(e.target===$('cloudModal'))cloudClose();});
+$('cloudCloseBtn').onclick=cloudClose;
+$('cloudRegisterBtn').onclick=cloudRegister;
+$('cloudLoginBtn').onclick=cloudLogin;
+$('cloudRecoverBtn').onclick=cloudRecover;
+$('cloudShowRecovery').onclick=()=>{$('cloudLoginFields').hidden=true;$('cloudRecoveryFields').hidden=false;cloudSetStatus('کد بازیابی ۶۴ کاراکتری هنگام ساخت حساب نمایش داده شد.');};
+$('cloudBackToLogin').onclick=()=>{$('cloudRecoveryFields').hidden=true;$('cloudLoginFields').hidden=false;};
+$('cloudLogoutBtn').onclick=cloudLogout;
+$('cloudSyncNow').onclick=async()=>{if(!cloudToken())return;const b=$('cloudSyncNow');cloudSetBusy(b,true,'در حال همگام‌سازی…');const outcome=await cloudMergeSnapshot(false);await refreshWeek();render();cloudSetBusy(b,false,'همگام‌سازی همین حالا');if(outcome?.stateWasApplied){cloudSetStatus('تنظیمات ابری دریافت شد؛ صفحه به‌روزرسانی می‌شود.');setTimeout(()=>location.reload(),450);}};
+$('cloudSecretsSaved').onclick=()=>{localStorage.removeItem(CLOUD_PENDING_SECRET_KEY);cloudShowOneTimeSecrets();cloudSetStatus('کلیدها از نمایش موقت پاک شدند. آن‌ها را در جای امن نگه دار.');};
+$('cloudCopyAccountKey').onclick=()=>GenUICopySafe($('cloudOneTimeKey').textContent);
+$('cloudCopyRecovery').onclick=()=>GenUICopySafe($('cloudOneTimeRecovery').textContent);
+function GenUICopySafe(value){
+  if(!value)return;
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>toast('کپی شد ✓')).catch(()=>toast('کپی خودکار در این مرورگر فعال نیست.'));
+  else toast('کپی خودکار در این مرورگر فعال نیست.');
+}
+$('cloudConflictList').addEventListener('click',async e=>{
+  const weekButton=e.target.closest('[data-cloud-week-choice]');
+  const stateButton=e.target.closest('[data-cloud-state-choice]');
+  if(weekButton)await cloudResolveWeek(weekButton.dataset.cloudWeek,weekButton.dataset.cloudWeekChoice);
+  if(stateButton)await cloudResolveState(stateButton.dataset.cloudStateChoice);
+});
+
+// Sync every relevant localStorage update, but never sync automatic backup blobs
+// or device-specific File System Access metadata.
+const cloudOriginalSetItem=Storage.prototype.setItem;
+Storage.prototype.setItem=function(key,value){
+  cloudOriginalSetItem.call(this,key,value);
+  if(this===localStorage&&!cloudApplying&&String(key).startsWith('sp-')&&key!=='sp-bk'&&key!=='sp-lastfile')cloudQueueState();
+};
+const cloudOriginalRemoveItem=Storage.prototype.removeItem;
+Storage.prototype.removeItem=function(key){
+  cloudOriginalRemoveItem.call(this,key);
+  if(this===localStorage&&!cloudApplying&&String(key).startsWith('sp-')&&key!=='sp-bk'&&key!=='sp-lastfile')cloudQueueState();
+};
+
+
+(async()=>{try{await openDB();let saved=localStorage.getItem('sp-theme');if(themes.includes(saved)){themeIndex=themes.indexOf(saved);document.body.dataset.theme=saved}weekStart=startOfSaturday(new Date());await refreshWeek();await cloudBootSync();await refreshWeek();render();}catch(e){xAlert('مرورگر امکان ذخیره‌سازی محلی را فراهم نکرد. لطفاً در مرورگر اصلی گوشی یا لپ‌تاپ باز کن.')}})();
 </script>
 </body>
 </html>
