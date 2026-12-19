@@ -362,16 +362,17 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
   <div class="cloud-intro">برنامه روی همین دستگاه بدون اینترنت هم کار می‌کند. با حساب ابری، نسخه‌ی دوم اطلاعاتت بین دستگاه‌ها همگام می‌شود.</div>
   <div class="field"><label for="cloudEmail">ایمیل (شناسه‌ی حساب)</label><input id="cloudEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
   <div id="cloudLoginFields">
-   <div class="field"><label for="cloudAccountKey">کلید ورود حساب</label><input id="cloudAccountKey" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="کلید ۶۴ کاراکتری حساب"></div>
+   <div class="field"><label for="cloudPassword">رمز عبور</label><input id="cloudPassword" type="password" maxlength="128" autocomplete="current-password" placeholder="رمز عبور"></div>
    <button class="btn primary" id="cloudLoginBtn" style="width:100%;min-height:46px">ورود و همگام‌سازی</button>
   </div>
-  <div class="cloud-auth-actions"><button class="btn" id="cloudRegisterBtn">ساخت حساب و انتقال اطلاعات</button><button class="chip" id="cloudShowRecovery">بازیابی کلید حساب</button></div>
+  <div class="cloud-auth-actions"><button class="btn" id="cloudRegisterBtn">ساخت حساب و انتقال اطلاعات</button><button class="chip" id="cloudShowRecovery">فراموشی رمز عبور</button></div>
   <div id="cloudRecoveryFields" hidden>
    <div class="field"><label for="cloudRecoveryCode">کد بازیابی ۶۴ کاراکتری</label><input id="cloudRecoveryCode" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="کد بازیابی"></div>
-   <button class="btn primary" id="cloudRecoverBtn" style="width:100%;min-height:44px">بازیابی حساب و ساخت کلید جدید</button>
+   <div class="field"><label for="cloudNewPassword">رمز عبور جدید</label><input id="cloudNewPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر"></div>
+   <button class="btn primary" id="cloudRecoverBtn" style="width:100%;min-height:44px">تغییر رمز و بازیابی حساب</button>
    <button class="btn" id="cloudBackToLogin" style="width:100%;margin-top:7px">بازگشت به ورود</button>
   </div>
-  <p class="cloud-note">ایمیل در این نسخه فقط شناسه‌ی حساب است و هنوز تأیید ایمیل یا ارسال ایمیل بازیابی نداریم. کلید ورود و کد بازیابی را در جای امن نگه دار؛ بدون کد بازیابی، در صورت گم‌شدن کلید امکان بازیابی حساب وجود ندارد.</p>
+  <p class="cloud-note">رمز عبور باید حداقل ۱۰ کاراکتر باشد. کد بازیابی هنگام ساخت حساب فقط یک‌بار نمایش داده می‌شود؛ آن را در جای امن ذخیره کن. اگر هم رمز و هم کد بازیابی را گم کنی، امکان ورود به حساب وجود ندارد.</p>
  </div>
  <div id="cloudLoggedIn" class="cloud-section" hidden>
   <div class="cloud-account-row"><div><b>حساب متصل</b><small id="cloudUserLabel"></small></div><span class="cloud-dot"></span></div>
@@ -379,11 +380,10 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
   <button class="btn primary" id="cloudSyncNow" style="width:100%;min-height:46px">همگام‌سازی همین حالا</button>
   <div id="cloudConflictList"></div>
   <div id="cloudOneTimePanel" class="cloud-secret" hidden>
-   <b>کلیدهای حساب؛ فقط همین بار نمایش داده می‌شوند</b>
-   <p>کلید ورود را برای ورود در دستگاه‌های دیگر و کد بازیابی را برای ساخت کلید تازه نگه دار.</p>
-   <label>کلید ورود</label><div class="cloud-secret-line"><code id="cloudOneTimeKey"></code><button class="btn" id="cloudCopyAccountKey">کپی</button></div>
+   <b>کد بازیابی؛ فقط همین بار نمایش داده می‌شود</b>
+   <p>این کد را در جای امن ذخیره کن. برای بازیابی رمز عبور به ایمیل حساب و این کد نیاز داری.</p>
    <label>کد بازیابی</label><div class="cloud-secret-line"><code id="cloudOneTimeRecovery"></code><button class="btn" id="cloudCopyRecovery">کپی</button></div>
-   <button class="btn primary" id="cloudSecretsSaved" style="width:100%;margin-top:10px">هر دو کلید را در جای امن ذخیره کردم</button>
+   <button class="btn primary" id="cloudSecretsSaved" style="width:100%;margin-top:10px">کد را ذخیره کردم</button>
   </div>
   <button class="btn danger" id="cloudLogoutBtn" style="width:100%;margin-top:12px">خروج از حساب ابری</button>
  </div>
@@ -1227,7 +1227,8 @@ function cloudApiErrorText(code){
   const map={
     email_exists:'این ایمیل قبلاً برای یک حساب ثبت شده است.',
     invalid_email:'ایمیل واردشده معتبر نیست.',
-    invalid_credentials:'ایمیل یا کلید ورود اشتباه است.',
+    invalid_credentials:'ایمیل یا رمز عبور اشتباه است.',
+    weak_password:'رمز عبور باید حداقل ۱۰ و حداکثر ۱۲۸ کاراکتر باشد.',
     invalid_recovery:'ایمیل یا کد بازیابی اشتباه است.',
     too_many_attempts:'تلاش‌های زیادی انجام شده؛ ۱۵ دقیقه بعد دوباره امتحان کن.',
     unauthorized:'نشست حساب منقضی شده است؛ دوباره وارد شو.',
@@ -1499,11 +1500,11 @@ function cloudRenderConflicts(){
   box.innerHTML=items.length?`<div class="cloud-conflicts-title">نیاز به انتخاب نسخه (${items.length})</div>${items.join('')}`:'';
 }
 function cloudShowOneTimeSecrets(){
-  const panel=$('cloudOneTimePanel'),key=$('cloudOneTimeKey'),recovery=$('cloudOneTimeRecovery');
-  if(!panel||!key||!recovery)return;
+  const panel=$('cloudOneTimePanel'),recovery=$('cloudOneTimeRecovery');
+  if(!panel||!recovery)return;
   let data=null;try{data=JSON.parse(localStorage.getItem(CLOUD_PENDING_SECRET_KEY)||'null')}catch{}
-  if(!data){panel.hidden=true;return;}
-  key.textContent=data.accountKey||'';recovery.textContent=data.recoveryCode||'';panel.hidden=false;
+  if(!data?.recoveryCode){panel.hidden=true;return;}
+  recovery.textContent=data.recoveryCode;panel.hidden=false;
 }
 function cloudOpen(){
   $('moreSheet')?.classList.remove('show');
@@ -1513,42 +1514,47 @@ function cloudOpen(){
 function cloudClose(){$('cloudModal').classList.remove('show');}
 function cloudSetBusy(button,busy,text){if(!button)return;button.disabled=busy;if(text!==undefined)button.textContent=text;}
 async function cloudRegister(){
-  const email=$('cloudEmail').value.trim().toLowerCase(),button=$('cloudRegisterBtn');
-  if(!email){cloudSetStatus('ایمیل را وارد کن.');return;}
+  const email=$('cloudEmail').value.trim().toLowerCase(),password=$('cloudPassword').value,button=$('cloudRegisterBtn');
+  if(!email||!password){cloudSetStatus('ایمیل و رمز عبور را وارد کن.');return;}
+  if(password.length<10){cloudSetStatus('رمز عبور باید حداقل ۱۰ کاراکتر باشد.');return;}
   cloudSetBusy(button,true,'در حال ساخت حساب…');
   try{
-    const result=await cloudApi('/api/register',{method:'POST',auth:false,body:{email}});
-    localStorage.setItem(CLOUD_TOKEN_KEY,result.token);localStorage.setItem(CLOUD_PENDING_SECRET_KEY,JSON.stringify({accountKey:result.accountKey,recoveryCode:result.recoveryCode}));
+    const result=await cloudApi('/api/register',{method:'POST',auth:false,body:{email,password}});
+    localStorage.setItem(CLOUD_TOKEN_KEY,result.token);localStorage.setItem(CLOUD_PENDING_SECRET_KEY,JSON.stringify({recoveryCode:result.recoveryCode}));
+    $('cloudPassword').value='';
     cloudSetUser(result.user);cloudSetStatus('حساب ساخته شد؛ در حال انتقال اطلاعات قبلی…');cloudRenderStatus();cloudShowOneTimeSecrets();
     await cloudMergeSnapshot(true);await refreshWeek();render();cloudRenderStatus();
   }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
   finally{cloudSetBusy(button,false,'ساخت حساب و انتقال اطلاعات');}
 }
 async function cloudLogin(){
-  const email=$('cloudEmail').value.trim().toLowerCase(),accountKey=$('cloudAccountKey').value.trim(),button=$('cloudLoginBtn');
-  if(!email||!accountKey){cloudSetStatus('ایمیل و کلید ورود را کامل کن.');return;}
+  const email=$('cloudEmail').value.trim().toLowerCase(),password=$('cloudPassword').value,button=$('cloudLoginBtn');
+  if(!email||!password){cloudSetStatus('ایمیل و رمز عبور را کامل کن.');return;}
   cloudSetBusy(button,true,'در حال ورود…');
   try{
-    const result=await cloudApi('/api/login',{method:'POST',auth:false,body:{email,accountKey}});
+    const result=await cloudApi('/api/login',{method:'POST',auth:false,body:{email,password}});
     localStorage.setItem(CLOUD_TOKEN_KEY,result.token);cloudSetUser(result.user);cloudSetStatus('ورود موفق؛ در حال بررسی اطلاعات…');cloudRenderStatus();
     const outcome=await cloudMergeSnapshot(false);await refreshWeek();render();cloudRenderStatus();
-    $('cloudAccountKey').value='';
+    $('cloudPassword').value='';
     if(outcome?.stateWasApplied){cloudSetStatus('تنظیمات ابری دریافت شد؛ صفحه به‌روزرسانی می‌شود.');setTimeout(()=>location.reload(),450);}
   }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
   finally{cloudSetBusy(button,false,'ورود و همگام‌سازی');}
 }
 async function cloudRecover(){
-  const email=$('cloudEmail').value.trim().toLowerCase(),recoveryCode=$('cloudRecoveryCode').value.trim(),button=$('cloudRecoverBtn');
-  if(!email||!recoveryCode){cloudSetStatus('ایمیل و کد بازیابی را کامل کن.');return;}
+  const email=$('cloudEmail').value.trim().toLowerCase(),recoveryCode=$('cloudRecoveryCode').value.trim(),newPassword=$('cloudNewPassword').value,button=$('cloudRecoverBtn');
+  if(!email||!recoveryCode||!newPassword){cloudSetStatus('ایمیل، کد بازیابی و رمز جدید را کامل کن.');return;}
+  if(newPassword.length<10){cloudSetStatus('رمز جدید باید حداقل ۱۰ کاراکتر باشد.');return;}
   cloudSetBusy(button,true,'در حال بازیابی…');
   try{
-    const result=await cloudApi('/api/recover',{method:'POST',auth:false,body:{email,recoveryCode}});
-    localStorage.setItem(CLOUD_TOKEN_KEY,result.token);localStorage.setItem(CLOUD_PENDING_SECRET_KEY,JSON.stringify({accountKey:result.accountKey,recoveryCode:result.recoveryCode}));
-    cloudSetUser(result.user);cloudSetStatus('کلید جدید ساخته شد. هر دو کلید جدید را ذخیره کن.');cloudRenderStatus();cloudShowOneTimeSecrets();
+    const result=await cloudApi('/api/recover',{method:'POST',auth:false,body:{email,recoveryCode,newPassword}});
+    localStorage.setItem(CLOUD_TOKEN_KEY,result.token);localStorage.setItem(CLOUD_PENDING_SECRET_KEY,JSON.stringify({recoveryCode:result.recoveryCode}));
+    $('cloudPassword').value='';$('cloudNewPassword').value='';$('cloudRecoveryCode').value='';
+    $('cloudRecoveryFields').hidden=true;$('cloudLoginFields').hidden=false;
+    cloudSetUser(result.user);cloudSetStatus('رمز عبور تغییر کرد؛ کد بازیابی جدید را ذخیره کن.');cloudRenderStatus();cloudShowOneTimeSecrets();
     const outcome=await cloudMergeSnapshot(false);await refreshWeek();render();
     if(outcome?.stateWasApplied)setTimeout(()=>location.reload(),450);
   }catch(err){cloudSetStatus(cloudApiErrorText(err.message));}
-  finally{cloudSetBusy(button,false,'بازیابی حساب');}
+  finally{cloudSetBusy(button,false,'تغییر رمز و بازیابی حساب');}
 }
 async function cloudLogout(){
   try{await cloudApi('/api/logout',{method:'POST',body:{}});}catch{}
@@ -1620,12 +1626,11 @@ $('cloudCloseBtn').onclick=cloudClose;
 $('cloudRegisterBtn').onclick=cloudRegister;
 $('cloudLoginBtn').onclick=cloudLogin;
 $('cloudRecoverBtn').onclick=cloudRecover;
-$('cloudShowRecovery').onclick=()=>{$('cloudLoginFields').hidden=true;$('cloudRecoveryFields').hidden=false;cloudSetStatus('کد بازیابی ۶۴ کاراکتری هنگام ساخت حساب نمایش داده شد.');};
+$('cloudShowRecovery').onclick=()=>{$('cloudLoginFields').hidden=true;$('cloudRecoveryFields').hidden=false;cloudSetStatus('ایمیل، کد بازیابی و رمز جدید را وارد کن.');};
 $('cloudBackToLogin').onclick=()=>{$('cloudRecoveryFields').hidden=true;$('cloudLoginFields').hidden=false;};
 $('cloudLogoutBtn').onclick=cloudLogout;
 $('cloudSyncNow').onclick=async()=>{if(!cloudToken())return;const b=$('cloudSyncNow');cloudSetBusy(b,true,'در حال همگام‌سازی…');const outcome=await cloudMergeSnapshot(false);await refreshWeek();render();cloudSetBusy(b,false,'همگام‌سازی همین حالا');if(outcome?.stateWasApplied){cloudSetStatus('تنظیمات ابری دریافت شد؛ صفحه به‌روزرسانی می‌شود.');setTimeout(()=>location.reload(),450);}};
-$('cloudSecretsSaved').onclick=()=>{localStorage.removeItem(CLOUD_PENDING_SECRET_KEY);cloudShowOneTimeSecrets();cloudSetStatus('کلیدها از نمایش موقت پاک شدند. آن‌ها را در جای امن نگه دار.');};
-$('cloudCopyAccountKey').onclick=()=>GenUICopySafe($('cloudOneTimeKey').textContent);
+$('cloudSecretsSaved').onclick=()=>{localStorage.removeItem(CLOUD_PENDING_SECRET_KEY);cloudShowOneTimeSecrets();cloudSetStatus('کد بازیابی از نمایش موقت پاک شد. آن را در جای امن نگه دار.');};
 $('cloudCopyRecovery').onclick=()=>GenUICopySafe($('cloudOneTimeRecovery').textContent);
 function GenUICopySafe(value){
   if(!value)return;
