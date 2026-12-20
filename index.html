@@ -361,6 +361,7 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
  <div id="cloudLoggedOut" class="cloud-section">
   <div class="cloud-intro">برنامه روی همین دستگاه بدون اینترنت هم کار می‌کند. با حساب ابری، نسخه‌ی دوم اطلاعاتت بین دستگاه‌ها همگام می‌شود.</div>
   <div class="field"><label for="cloudEmail">ایمیل (شناسه‌ی حساب)</label><input id="cloudEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></div>
+  <div class="cloud-status" id="cloudAuthStatus" role="status" aria-live="polite"></div>
   <div id="cloudLoginFields">
    <div class="field"><label for="cloudPassword">رمز عبور</label><input id="cloudPassword" type="password" maxlength="128" autocomplete="current-password" placeholder="رمز عبور"></div>
    <button class="btn primary" id="cloudLoginBtn" style="width:100%;min-height:46px">ورود و همگام‌سازی</button>
@@ -372,7 +373,7 @@ body[data-view=today] #weekGrid,body[data-view=today] #subFilter{display:none}bo
    <button class="btn primary" id="cloudRecoverBtn" style="width:100%;min-height:44px">تغییر رمز و بازیابی حساب</button>
    <button class="btn" id="cloudBackToLogin" style="width:100%;margin-top:7px">بازگشت به ورود</button>
   </div>
-  <p class="cloud-note">رمز عبور باید حداقل ۱۰ کاراکتر باشد. کد بازیابی هنگام ساخت حساب فقط یک‌بار نمایش داده می‌شود؛ آن را در جای امن ذخیره کن. اگر هم رمز و هم کد بازیابی را گم کنی، امکان ورود به حساب وجود ندارد.</p>
+  <p class="cloud-note">رمز عبور باید حداقل ۸ کاراکتر باشد. کد بازیابی هنگام ساخت حساب فقط یک‌بار نمایش داده می‌شود؛ آن را در جای امن ذخیره کن. اگر هم رمز و هم کد بازیابی را گم کنی، امکان ورود به حساب وجود ندارد.</p>
  </div>
  <div id="cloudLoggedIn" class="cloud-section" hidden>
   <div class="cloud-account-row"><div><b>حساب متصل</b><small id="cloudUserLabel"></small></div><span class="cloud-dot"></span></div>
@@ -1228,14 +1229,15 @@ function cloudApiErrorText(code){
     email_exists:'این ایمیل قبلاً برای یک حساب ثبت شده است.',
     invalid_email:'ایمیل واردشده معتبر نیست.',
     invalid_credentials:'ایمیل یا رمز عبور اشتباه است.',
-    weak_password:'رمز عبور باید حداقل ۱۰ و حداکثر ۱۲۸ کاراکتر باشد.',
+    weak_password:'رمز عبور باید حداقل ۸ و حداکثر ۱۲۸ کاراکتر باشد.',
     invalid_recovery:'ایمیل یا کد بازیابی اشتباه است.',
     too_many_attempts:'تلاش‌های زیادی انجام شده؛ ۱۵ دقیقه بعد دوباره امتحان کن.',
     unauthorized:'نشست حساب منقضی شده است؛ دوباره وارد شو.',
     version_conflict:'این اطلاعات روی دستگاه دیگری هم تغییر کرده است.',
     week_too_large:'حجم اطلاعات این هفته بیش از حد مجاز است.',
     state_too_large:'حجم تنظیمات و اطلاعات پروفایل بیش از حد مجاز است.',
-    origin_not_allowed:'آدرس سایت در تنظیمات Worker مجاز نیست.'
+    origin_not_allowed:'آدرس سایت در تنظیمات Worker مجاز نیست.',
+    invalid_password: 'رمز عبور باید حداقل ۸ و حداکثر ۱۲۸ کاراکتر باشد.',
   };
   return map[code]||'ارتباط با فضای ابری انجام نشد. اتصال و تنظیمات Worker را بررسی کن.';
 }
@@ -1476,7 +1478,13 @@ async function cloudMergeSnapshot(isNewAccount=false){
   }finally{cloudBusy=false;cloudRenderStatus();}
   return {stateWasApplied};
 }
-function cloudSetStatus(message){const el=$('cloudSyncStatus');if(el)el.textContent=message;}
+function cloudSetStatus(message) {
+  const syncStatus = $('cloudSyncStatus');
+  const authStatus = $('cloudAuthStatus');
+
+  if (syncStatus) syncStatus.textContent = message;
+  if (authStatus) authStatus.textContent = message;
+}
 function cloudRenderStatus(){
   const conflicts=Object.keys(cloudConflicts.weeks||{}).length+(cloudConflicts.state?1:0);
   const status=cloudUser?`${cloudUser.email}${conflicts?' · '+conflicts+' تعارض':''}`:'حساب ابری متصل نیست';
@@ -1516,7 +1524,7 @@ function cloudSetBusy(button,busy,text){if(!button)return;button.disabled=busy;i
 async function cloudRegister(){
   const email=$('cloudEmail').value.trim().toLowerCase(),password=$('cloudPassword').value,button=$('cloudRegisterBtn');
   if(!email||!password){cloudSetStatus('ایمیل و رمز عبور را وارد کن.');return;}
-  if(password.length<10){cloudSetStatus('رمز عبور باید حداقل ۱۰ کاراکتر باشد.');return;}
+  if(password.length<8){cloudSetStatus('رمز عبور باید حداقل ۸ کاراکتر باشد.');return;}
   cloudSetBusy(button,true,'در حال ساخت حساب…');
   try{
     const result=await cloudApi('/api/register',{method:'POST',auth:false,body:{email,password}});
@@ -1543,7 +1551,7 @@ async function cloudLogin(){
 async function cloudRecover(){
   const email=$('cloudEmail').value.trim().toLowerCase(),recoveryCode=$('cloudRecoveryCode').value.trim(),newPassword=$('cloudNewPassword').value,button=$('cloudRecoverBtn');
   if(!email||!recoveryCode||!newPassword){cloudSetStatus('ایمیل، کد بازیابی و رمز جدید را کامل کن.');return;}
-  if(newPassword.length<10){cloudSetStatus('رمز جدید باید حداقل ۱۰ کاراکتر باشد.');return;}
+  if(newPassword.length<8){cloudSetStatus('رمز جدید باید حداقل ۸ کاراکتر باشد.');return;}
   cloudSetBusy(button,true,'در حال بازیابی…');
   try{
     const result=await cloudApi('/api/recover',{method:'POST',auth:false,body:{email,recoveryCode,newPassword}});
